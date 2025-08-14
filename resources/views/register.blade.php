@@ -13,7 +13,7 @@
                         <h1 class="h3 text-gray-900">Create an Account!</h1>
                         <p class="mb-4">Before you get started, you need to create an account!</p>
                     </div>
-                    <form class="user">
+                    <form class="user" method="POST" action="{{ route('register.handle') }}">
                         <div class="form-group row">
                             <div class="col-sm-6 mb-3 mb-sm-0">
                                 <input type="text" class="form-control form-control-user" id="name" name="name" placeholder="Name">
