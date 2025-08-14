@@ -52,8 +52,8 @@
                             <a class="mt-1 btn btn-link mb-0" href="">Forgot Password</a>
                             <hr class="my-1">
                             <div class="d-flex justify-content-center align-items-center">
-                                <p class="mb-0">Don't have an account?</p>
-                                <a class="btn btn-link" href="{{ route('register') }}">Create an Account</a>
+                                <p class="mb-0 mr-2">Don't have an account?</p>
+                                <a href="{{ route('register') }}">Register</a>
                             </div>
                         </div>
                     </div>
