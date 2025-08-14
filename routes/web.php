@@ -6,10 +6,10 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/film', function () {
-    return view('film');
+Route::get('/jadwal', function () {
+    return view('jadwal');
 });
 
-Route::get('/menu3', function () {
-    return view('menu3');
+Route::get('/tentang', function () {
+    return view('tentang');
 });
