@@ -8,8 +8,10 @@
     @include('layouts.script_js_css')
 </head>
 
-<body>
-    @yield('content')
+<body class="bg-gradient-primary">
+    <div class="container">
+        @yield('content')
+    </div>
 </body>
 
 </html>
