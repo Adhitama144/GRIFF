@@ -12,9 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('votes', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('ticket_id')->constrained('tickets')->onDelete('cascade');
-            $table->foreignId('film_id')->constrained('films')->onDelete('cascade');
+            $table->uuid('id')->primary();
+            $table->uuid('ticket_id');
+            $table->foreign('ticket_id')
+                ->references('id')
+                ->on('tickets')
+                ->onDelete('cascade');
+
+            $table->uuid('film_id');
+            $table->foreign('film_id')
+                ->references('id')
+                ->on('films')
+                ->onDelete('cascade');
+
             $table->timestamps();
         });
     }

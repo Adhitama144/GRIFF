@@ -12,11 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('films', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('session_id')->constrained('sessions')->onDelete('cascade');
-            $table->string('title');
-            $table->text('description');
-            $table->string('poster_url');
+            $table->uuid('id')->primary();
+            $table->uuid('session_id');
+            $table->foreign('session_id')
+                ->references('id')
+                ->on('sessions')
+                ->onDelete('cascade');
+            $table->string('title')->nullable(false);
+            $table->text('description')->nullable(false);
+            $table->string('poster_url')->nullable(false);
+
             $table->timestamps();
         });
     }

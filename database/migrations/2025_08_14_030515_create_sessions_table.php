@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('sessions', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->dateTime('start_time');
-            $table->dateTime('end_time');
-            $table->string('location');
-            $table->integer('qty');
+            $table->uuid('id')->primary();
+            $table->string('name')->nullable(false);
+            $table->dateTime('start_time')->nullable(false);
+            $table->dateTime('end_time')->nullable(false);
+            $table->string('location')->nullable(false);
+            $table->integer('qty')->nullable(false);
             $table->timestamps();
         });
     }

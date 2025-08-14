@@ -12,12 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tickets', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('session_id')->constrained('sessions')->onDelete('cascade');
-            $table->string('seat');
-            $table->string('qr_code');
-            $table->enum('status', ['booked', 'checked_in']);
+            $table->uuid('id')->primary();
+            $table->uuid('user_id');
+            $table->foreign('user_id')
+                ->references('id')
+                ->on('users')
+                ->onDelete('cascade');
+            $table->uuid('session_id');
+            $table->foreign('session_id')
+                ->references('id')
+                ->on('sessions')
+                ->onDelete('cascade');
+            $table->string('seat')->nullable(false);
+            $table->string('qr_code')->nullable(false);
+            $table->enum('status', ['booked', 'checked_in'])->nullable(false);
+
             $table->timestamps();
         });
     }
