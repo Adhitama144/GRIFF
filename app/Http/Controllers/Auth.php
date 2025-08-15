@@ -59,13 +59,17 @@ class Auth extends Controller
                 ->withInput();
         }
 
-        $user = User::create([
-            'name'     => $request->name,
-            'whatsapp' => $request->whatsapp,
-            'email'    => $request->email,
-            'password' => $request->password,
-            'role'     => 'user',
-        ]);
+        try {
+            $user = User::create([
+                'name'     => $request->name,
+                'whatsapp' => $request->whatsapp,
+                'email'    => $request->email,
+                'password' => $request->password,
+                'role'     => 'user',
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Failed to register, please try again');
+        }
 
         if (!$user) {
             return back()->with('error', 'Failed to register, please try again');
