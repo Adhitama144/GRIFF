@@ -19,11 +19,11 @@
                                 @csrf
                                 <div class="form-group">
                                     <input type="email" class="form-control form-control-user"
-                                        id="email" name="email" placeholder="Email">
+                                        id="email" name="email" placeholder="Email" required>
                                 </div>
                                 <div class="form-group position-relative">
                                     <input type="password" class="form-control form-control-user"
-                                        id="password" name="password" placeholder="Password">
+                                        id="password" name="password" placeholder="Password" required>
                                     <button type="button" class="btn position-absolute p-0 border-0 bg-transparent"
                                         style="right: 10px; top: 50%; transform: translateY(-50%);"
                                         onclick="togglePassword()">

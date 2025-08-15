@@ -18,19 +18,19 @@
                             @csrf
                             <div class="form-group row">
                                 <div class="col-sm-6 mb-3 mb-sm-0">
-                                    <input type="text" class="form-control form-control-user" id="name" name="name" placeholder="Name">
+                                    <input type="text" class="form-control form-control-user" id="name" name="name" placeholder="Name" required>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" class="form-control form-control-user" id="whatsapp" name="whatsapp" placeholder="WhatsApp">
+                                    <input type="text" class="form-control form-control-user" id="whatsapp" name="whatsapp" placeholder="WhatsApp" required>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <input type="email" class="form-control form-control-user" id="email" name="email" placeholder="Email Address">
+                                <input type="email" class="form-control form-control-user" id="email" name="email" placeholder="Email Address" required>
                             </div>
                             <div class="form-group row">
                                 <div class="col-sm-6 mb-3 mb-sm-0 position-relative">
                                     <input type="password" class="form-control form-control-user"
-                                        id="password" name="password" placeholder="Password">
+                                        id="password" name="password" placeholder="Password" required>
                                     <button type="button" class="btn position-absolute p-0 border-0 bg-transparent"
                                         style="right: 30px; top: 50%; transform: translateY(-50%);"
                                         onclick="togglePassword('password', 'iconPassword')">
@@ -39,7 +39,7 @@
                                 </div>
                                 <div class="col-sm-6 position-relative">
                                     <input type="password" class="form-control form-control-user"
-                                        id="repeat_password" name="repeat_password" placeholder="Repeat Password">
+                                        id="repeat_password" name="repeat_password" placeholder="Repeat Password" required>
                                     <button type="button" class="btn position-absolute p-0 border-0 bg-transparent"
                                         style="right: 30px; top: 50%; transform: translateY(-50%);"
                                         onclick="togglePassword('repeat_password', 'iconRepeat')">
