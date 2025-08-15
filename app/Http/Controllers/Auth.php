@@ -78,7 +78,7 @@ class Auth extends Controller
 
     public function logout()
     {
-        session()->flush();
+        Auth::logout();
         return redirect('/');
     }
 }
