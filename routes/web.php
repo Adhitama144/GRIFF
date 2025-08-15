@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Dashbaord;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,3 +21,5 @@ Route::post('/login', [Auth::class, 'login_handle'])->name('login.handle');
 Route::get('/register', [Auth::class, 'register'])->name('register');
 Route::post('/register', [Auth::class, 'register_handle'])->name('register.handle');
 Route::get('/logout', [Auth::class, 'logout'])->name('logout');
+
+Route::get('/dashboard', [Dashbaord::class, 'index'])->name('dashboard');
