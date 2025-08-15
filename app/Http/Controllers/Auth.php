@@ -29,13 +29,13 @@ class Auth extends Controller
 
         $user = User::where('email', $request->email)->first();
 
-        if (!$user || !Hash::check($request->password, $user->password)) {
-            return back()->with('error', 'Invalid email or password');
+        if ($user || Hash::check($request->password, $user->password)) {
+            Auth::login($user);
+
+            return redirect()->route('dashboard');
         }
 
-        Auth::login($user);
-
-        return redirect()->route('dashboard');
+        return back()->with('error', 'Invalid email or password');
     }
 
     public function register()
