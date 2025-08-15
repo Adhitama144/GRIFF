@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth as Session;
 use App\Models\User;
@@ -49,7 +50,15 @@ class Auth extends Controller
             'name'                  => 'required|string|max:255',
             'whatsapp'              => 'required|string|max:20',
             'email'                 => 'required|string|email|max:255|unique:users,email',
-            'password'              => 'required|string|min:6',
+            'password'              => [
+                'required',
+                'string',
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols()
+            ],
             'repeat_password'       => 'required|same:password',
         ]);
 
