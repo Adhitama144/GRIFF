@@ -26,11 +26,13 @@ Route::middleware('guest')->group(function () {
 });
 
 // only for user after have session
-Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
-Route::get('/profile', [Dashboard::class, 'profile'])->name('profile');
-Route::post('/update-profile', [Dashboard::class, 'profile_update'])->name('profile.update');
-Route::post('/change-password', [Dashboard::class, 'change_password'])->name('change.password');
-Route::get('/logout', [Auth::class, 'logout'])->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
+    Route::get('/profile', [Dashboard::class, 'profile'])->name('profile');
+    Route::post('/update-profile', [Dashboard::class, 'profile_update'])->name('profile.update');
+    Route::post('/change-password', [Dashboard::class, 'change_password'])->name('change.password');
+    Route::get('/logout', [Auth::class, 'logout'])->name('logout');
+});
 
 // only for session role admin
 Route::get('/session', [Admin::class, 'session'])->name('session');
