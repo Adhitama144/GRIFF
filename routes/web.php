@@ -17,17 +17,22 @@ Route::get('/tentang', function () {
     return view('tentang');
 });
 
-Route::get('/login', [Auth::class, 'login'])->name('login');
-Route::post('/login', [Auth::class, 'login_handle'])->name('login.handle');
-Route::get('/register', [Auth::class, 'register'])->name('register');
-Route::post('/register', [Auth::class, 'register_handle'])->name('register.handle');
-Route::get('/logout', [Auth::class, 'logout'])->name('logout');
+// only for guest without session
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [Auth::class, 'login'])->name('login');
+    Route::post('/login', [Auth::class, 'login_handle'])->name('login.handle');
+    Route::get('/register', [Auth::class, 'register'])->name('register');
+    Route::post('/register', [Auth::class, 'register_handle'])->name('register.handle');
+});
 
+// only for user after have session
 Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
 Route::get('/profile', [Dashboard::class, 'profile'])->name('profile');
 Route::post('/update-profile', [Dashboard::class, 'profile_update'])->name('profile.update');
 Route::post('/change-password', [Dashboard::class, 'change_password'])->name('change.password');
+Route::get('/logout', [Auth::class, 'logout'])->name('logout');
 
+// only for session role admin
 Route::get('/session', [Admin::class, 'session'])->name('session');
 Route::get('/session/data', [Admin::class, 'session_data'])->name('session.data');
 Route::get('/session/data/{id}', [Admin::class, 'session_data_id'])->name('session.data.id');
