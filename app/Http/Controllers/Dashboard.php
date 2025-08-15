@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
+
+class Dashboard extends Controller
+{
+    public function index()
+    {
+        if (Auth::user()->role === 'admin') {
+            return $this->DashboardAdmin();
+        } else if (Auth::user()->role === 'checker') {
+            return $this->DashboardChecker();
+        } else {
+            return $this->DashboardUser();
+        }
+    }
+
+    private function DashboardAdmin()
+    {
+        return view('dashboard');
+    }
+
+    private function DashboardChecker()
+    {
+        return view('dashboard');
+    }
+
+    private function DashboardUser()
+    {
+        return view('dashboard');
+    }
+
+    public function profile()
+    {
+        $user = User::where('id', Auth::user()->id)->first();
+        return view('profile', compact('user'));
+    }
+
+    public function profile_update(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name'                  => 'required|string|max:255',
+            'whatsapp'              => 'required|string|max:20',
+            'email'                 => 'required|string|email|max:255|unique:users,email,' . Auth::user()->id,
+        ]);
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            $user = User::where('id', Auth::user()->id)->first();
+            $user->name = $request->name;
+            $user->whatsapp = $request->whatsapp;
+            $user->email = $request->email;
+            $user->save();
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Failed to update profile, please try again');
+        }
+
+        return back()->with('success', 'Profile updated successfully');
+    }
+
+    public function change_password(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'OldPassword' => 'required',
+            'NewPassword' => [
+                'required',
+                'string',
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols()
+            ],
+            'ConfirmPassword' => 'required|same:NewPassword',
+        ]);
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            $user = User::where('id', Auth::user()->id)->first();
+            $user->password = $request->password;
+            $user->save();
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Failed to update password, please try again');
+        }
+
+        return back()->with('success', 'Password updated successfully');
+    }
+}
