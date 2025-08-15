@@ -17,7 +17,7 @@
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
             <!-- Sidebar - Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('dashboard') }}">
                 <div class="sidebar-brand-icon rotate-n-15">
                     <i class="fas fa-laugh-wink"></i>
                 </div>
@@ -33,6 +33,38 @@
             </li>
             <!-- Divider -->
             <hr class="sidebar-divider">
+            <!-- Heading -->
+            @if (Auth::user()->role == 'user')
+            <div class="sidebar-heading">
+                Activity
+            </div>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('session') }}">
+                    <i class="fas fa-fw fa-ticket-alt"></i>
+                    <span>Ticket</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">
+                    <i class="fas fa-fw fa-vote-yea"></i>
+                    <span>Vote</span></a>
+            </li>
+            @endif
+            @if (Auth::user()->role == 'checker')
+            <div class="sidebar-heading">
+                Task
+            </div>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('session') }}">
+                    <i class="fas fa-fw fa-ticket-alt"></i>
+                    <span>Check In</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="">
+                    <i class="fas fa-fw fa-vote-yea"></i>
+                    <span>Check Out</span></a>
+            </li>
+            @endif
+            @if (Auth::user()->role == 'admin')
             <!-- Heading -->
             <div class="sidebar-heading">
                 Manage
@@ -52,6 +84,7 @@
                     <i class="fas fa-fw fa-users"></i>
                     <span>User Checker</span></a>
             </li>
+            @endif
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
             <!-- Sidebar Toggler (Sidebar) -->
