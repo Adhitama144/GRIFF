@@ -55,12 +55,12 @@
             </div>
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('session') }}">
-                    <i class="fas fa-fw fa-ticket-alt"></i>
+                    <i class="fas fa-fw fa-map-marker-alt"></i>
                     <span>Check In</span></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="">
-                    <i class="fas fa-fw fa-vote-yea"></i>
+                    <i class="fas fa-fw fa-sign-out-alt"></i>
                     <span>Check Out</span></a>
             </li>
             @endif
