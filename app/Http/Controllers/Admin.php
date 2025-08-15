@@ -10,6 +10,7 @@ use App\Models\Film;
 use App\Models\User;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Http;
 
 class Admin extends Controller
 {
@@ -366,9 +367,9 @@ class Admin extends Controller
     public function film_create(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
+            'title' => 'required|string|max:255',
             'description' => 'required|string|max:255',
-            'poster_url' => 'required|string|max:255',
+            'poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         if ($validator->fails()) {
@@ -377,12 +378,40 @@ class Admin extends Controller
                 ->withInput();
         }
 
+        if (!$request->hasFile('poster')) {
+            return back()->with('error', 'Poster is required');
+        }
+
         try {
-            Film::create([
-                'name' => $request->name,
+            $film = Film::create([
+                'title' => $request->name,
                 'description' => $request->description,
-                'poster_url' => $request->poster_url,
             ]);
+
+            $refference_id = $film->reference_id;
+
+            $poster = $request->file('poster');
+
+            $CDN_SOURCE = env('CDN_SOURCE');
+            $CDN_API_KEY = env('CDN_API_KEY');
+
+            $response = Http::attach(
+                'file',
+                file_get_contents($poster->getRealPath()),
+                $poster->getClientOriginalName()
+            )->post('https://cdn.spasimovingimage.com/api/v1/file-url', [
+                'categories' => 'image',
+                'source' => $CDN_SOURCE,
+                'api_key' => $CDN_API_KEY,
+                'reference_id' => $refference_id,
+            ]);
+
+            if ($response->successful()) {
+                $poster_url = $response->json()['url'];
+                Film::where('id', $film->id)->update([
+                    'poster_url' => $poster_url,
+                ]);
+            }
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to create film');
         }
@@ -392,12 +421,20 @@ class Admin extends Controller
 
     public function film_update(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'edit_id' => 'required|string',
-            'edit_name' => 'required|string|max:255',
-            'edit_description' => 'required|string|max:255',
-            'edit_poster_url' => 'required|string|max:255',
-        ]);
+        if ($request->hasFile('edit_poster') && $request->file('edit_poster')->isValid()) {
+            $validator = Validator::make($request->all(), [
+                'edit_id' => 'required|string',
+                'edit_title' => 'required|string|max:255',
+                'edit_description' => 'required|string|max:255',
+                'edit_poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            ]);
+        } else {
+            $validator = Validator::make($request->all(), [
+                'edit_id' => 'required|string',
+                'edit_title' => 'required|string|max:255',
+                'edit_description' => 'required|string|max:255',
+            ]);
+        }
 
         if ($validator->fails()) {
             return back()
@@ -406,11 +443,37 @@ class Admin extends Controller
         }
 
         try {
-            Film::where('id', $request->edit_id)->update([
-                'name' => $request->edit_name,
-                'description' => $request->edit_description,
-                'poster_url' => $request->edit_poster_url,
-            ]);
+            if ($request->hasFile('edit_poster') && $request->file('edit_poster')->isValid()) {
+                $CDN_SOURCE = env('CDN_SOURCE');
+                $CDN_API_KEY = env('CDN_API_KEY');
+
+                $refference_id = Film::where('id', $request->edit_id)->first()->reference_id;
+                Http::delete('https://cdn.spasimovingimage.com/api/v1/file-url/' . $CDN_SOURCE . '/' . $refference_id . '/image');
+
+                $poster = $request->file('edit_poster');
+
+                $response = Http::attach(
+                    'file',
+                    file_get_contents($poster->getRealPath()),
+                    $poster->getClientOriginalName()
+                )->post('https://cdn.spasimovingimage.com/api/v1/file-url', [
+                    'categories' => 'image',
+                    'source' => $CDN_SOURCE,
+                    'api_key' => $CDN_API_KEY,
+                    'reference_id' => $request->edit_id,
+                ]);
+
+                Film::where('id', $request->edit_id)->update([
+                    'title' => $request->edit_name,
+                    'description' => $request->edit_description,
+                    'poster_url' => $response->json()['url'],
+                ]);
+            } else {
+                Film::where('id', $request->edit_id)->update([
+                    'title' => $request->edit_name,
+                    'description' => $request->edit_description,
+                ]);
+            }
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update film');
         }
