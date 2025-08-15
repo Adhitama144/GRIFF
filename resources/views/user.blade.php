@@ -1,6 +1,6 @@
 @extends('layouts.template-dashboard')
 
-@section('title', 'User')
+@section('title', 'User Checker')
 
 @section('content')
 @if (session('success'))
@@ -19,7 +19,7 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Create New User</h5>
+                <h5 class="modal-title">Create New User Checker</h5>
                 <button class="close" type="button" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">×</span>
                 </button>
@@ -42,15 +42,6 @@
                     <div class="form-group">
                         <label>Password</label>
                         <input class="form-control" type="password" name="password" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Role</label>
-                        <select class="form-control" name="role" required>
-                            <option value="">-- Select Role --</option>
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
-                            <option value="checker">Checker</option>
-                        </select>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button class="btn btn-primary" type="submit">Create</button>
@@ -91,14 +82,6 @@
                     <div class="form-group">
                         <label>Email</label>
                         <input class="form-control" type="email" name="edit_email" id="edit_email" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Role</label>
-                        <select class="form-control" name="edit_role" id="edit_role" required>
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
-                            <option value="checker">Checker</option>
-                        </select>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button class="btn btn-primary" type="submit">Update</button>

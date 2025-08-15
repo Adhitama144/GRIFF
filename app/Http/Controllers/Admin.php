@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Session;
 use App\Models\User;
 use Carbon\Carbon;
@@ -195,8 +194,10 @@ class Admin extends Controller
             'name',
             'whatsapp',
             'email',
-            'role'
-        ])->orderBy('created_at', 'desc');
+            'role',
+        ])
+            ->where('role', 'checker')
+            ->orderBy('created_at', 'desc');
 
         return DataTables::of($query)
             ->addIndexColumn()
@@ -245,7 +246,6 @@ class Admin extends Controller
                     ->numbers()
                     ->symbols()
             ],
-            'role' => 'required|string',
         ]);
 
         if ($validator->fails()) {
@@ -260,7 +260,7 @@ class Admin extends Controller
                 'whatsapp' => $request->whatsapp,
                 'email' => $request->email,
                 'password' => $request->password,
-                'role' => $request->role
+                'role' => 'checker'
             ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to create user');
@@ -276,7 +276,6 @@ class Admin extends Controller
             'edit_name' => 'required|string|max:255',
             'edit_whatsapp' => 'required|string|max:20',
             'edit_email' => 'required|string|email|max:255|unique:users,email,' . $request->edit_id,
-            'edit_role' => 'required|string',
         ]);
 
         if ($validator->fails()) {
@@ -290,7 +289,6 @@ class Admin extends Controller
                 'name' => $request->edit_name,
                 'whatsapp' => $request->edit_whatsapp,
                 'email' => $request->edit_email,
-                'role' => $request->edit_role
             ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update user');
@@ -321,5 +319,10 @@ class Admin extends Controller
         }
 
         return back()->with('success', 'User deleted successfully');
+    }
+
+    public function film()
+    {
+        return view('film');
     }
 }
