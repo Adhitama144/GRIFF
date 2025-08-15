@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Dashboard;
 use Illuminate\Support\Facades\Route;
@@ -26,3 +27,10 @@ Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
 Route::get('/profile', [Dashboard::class, 'profile'])->name('profile');
 Route::post('/update-profile', [Dashboard::class, 'profile_update'])->name('profile.update');
 Route::post('/change-password', [Dashboard::class, 'change_password'])->name('change.password');
+
+Route::get('/session', [Admin::class, 'session'])->name('session');
+Route::get('/session/data', [Admin::class, 'session_data'])->name('session.data');
+Route::get('/session/data/{id}', [Admin::class, 'session_data_id'])->name('session.data.id');
+Route::post('/session-create', [Admin::class, 'session_create'])->name('session.create');
+Route::post('/session-update', [Admin::class, 'session_update'])->name('session.update');
+Route::post('/session-delete', [Admin::class, 'session_delete'])->name('session.delete');
