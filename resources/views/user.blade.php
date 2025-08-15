@@ -41,8 +41,32 @@
                     </div>
                     <div class="form-group">
                         <label>Password</label>
-                        <input class="form-control" type="password" name="password" required>
+                        <div class="input-group">
+                            <input id="password" class="form-control" type="password" name="password" required>
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password', 'password-icon')">
+                                    <i id="password-icon" class="fa fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
+
+                    <script>
+                        function togglePassword(inputId, iconId) {
+                            const input = document.getElementById(inputId);
+                            const icon = document.getElementById(iconId);
+
+                            if (input.type === "password") {
+                                input.type = "text";
+                                icon.classList.remove("fa-eye");
+                                icon.classList.add("fa-eye-slash");
+                            } else {
+                                input.type = "password";
+                                icon.classList.remove("fa-eye-slash");
+                                icon.classList.add("fa-eye");
+                            }
+                        }
+                    </script>
                     <div class="d-flex justify-content-end">
                         <button class="btn btn-primary" type="submit">Create</button>
                         <button class="btn btn-secondary ml-2" type="button" data-dismiss="modal">Cancel</button>
