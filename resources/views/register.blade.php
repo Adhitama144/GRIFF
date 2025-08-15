@@ -1,6 +1,6 @@
 @extends('layouts.template-auth')
 
-@section('title', 'Login')
+@section('title', 'Register')
 
 @section('content')
 <div class="min-vh-100 d-flex justify-content-center align-items-center">

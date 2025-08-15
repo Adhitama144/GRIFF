@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth as Session;
 use App\Models\User;
 
 class Auth extends Controller
@@ -29,9 +30,8 @@ class Auth extends Controller
 
         $user = User::where('email', $request->email)->first();
 
-        if ($user || Hash::check($request->password, $user->password)) {
-            Auth::login($user);
-
+        if ($user && Hash::check($request->password, $user->password)) {
+            Session::login($user);
             return redirect()->route('dashboard');
         }
 
@@ -63,7 +63,7 @@ class Auth extends Controller
             'name'     => $request->name,
             'whatsapp' => $request->whatsapp,
             'email'    => $request->email,
-            'password' => Hash::make($request->password),
+            'password' => $request->password,
             'role'     => 'user',
         ]);
 
@@ -71,14 +71,14 @@ class Auth extends Controller
             return back()->with('error', 'Failed to register, please try again');
         }
 
-        Auth::login($user);
+        Session::login($user);
 
         return redirect()->route('dashboard');
     }
 
     public function logout()
     {
-        Auth::logout();
+        Session::logout();
         return redirect('/');
     }
 }
