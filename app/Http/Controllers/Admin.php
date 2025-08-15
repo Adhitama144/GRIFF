@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use App\Models\Session;
+use App\Models\Film;
 use App\Models\User;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
@@ -324,5 +325,120 @@ class Admin extends Controller
     public function film()
     {
         return view('film');
+    }
+
+    public function film_data()
+    {
+        $query = Film::with('session')->orderBy('created_at', 'desc');
+
+        return DataTables::of($query)
+            ->addIndexColumn()
+            ->addColumn('id', function ($film) {
+                return $film->id;
+            })
+            ->addColumn('action', function ($film) {
+                return '<div class="d-flex">
+                            <button type="button" class="btn btn-warning btn-rounded" 
+                                style="color: #ffffff; margin-right: 10px" 
+                                data-toggle="modal" 
+                                data-target="#EditFilmModal" 
+                                data-id="' . $film->id . '">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button type="button" class="btn btn-danger btn-rounded" 
+                                style="color: #ffffff" 
+                                data-toggle="modal" 
+                                data-target="#DeleteFilmModal" 
+                                data-id="' . $film->id . '">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>';
+            })
+            ->rawColumns(['action'])
+            ->make(true);
+    }
+
+    public function film_data_id($id)
+    {
+        return response()->json(Film::where('id', $id)->first());
+    }
+
+    public function film_create(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:255',
+            'poster_url' => 'required|string|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            Film::create([
+                'name' => $request->name,
+                'description' => $request->description,
+                'poster_url' => $request->poster_url,
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Failed to create film');
+        }
+
+        return back()->with('success', 'Film created successfully');
+    }
+
+    public function film_update(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'edit_id' => 'required|string',
+            'edit_name' => 'required|string|max:255',
+            'edit_description' => 'required|string|max:255',
+            'edit_poster_url' => 'required|string|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            Film::where('id', $request->edit_id)->update([
+                'name' => $request->edit_name,
+                'description' => $request->edit_description,
+                'poster_url' => $request->edit_poster_url,
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Failed to update film');
+        }
+
+        return back()->with('success', 'Film updated successfully');
+    }
+
+    public function film_delete(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'delete_id' => 'required|string',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            Film::where('id', $request->delete_id)->delete();
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Failed to delete film');
+        }
+
+        return back()->with('success', 'Film deleted successfully');
     }
 }
