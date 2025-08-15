@@ -325,7 +325,8 @@ class Admin extends Controller
 
     public function film()
     {
-        return view('film');
+        $sessions = Session::select(['id', 'name',])->orderBy('created_at', 'desc')->get();
+        return view('film', ['sessions' => $sessions]);
     }
 
     public function film_data()
@@ -370,6 +371,7 @@ class Admin extends Controller
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:255',
             'poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'session_id' => 'required|string|exists:sessions,id',
         ]);
 
         if ($validator->fails()) {
@@ -384,8 +386,9 @@ class Admin extends Controller
 
         try {
             $film = Film::create([
-                'title' => $request->name,
+                'title' => $request->title,
                 'description' => $request->description,
+                'session_id' => $request->session_id,
             ]);
 
             $refference_id = $film->reference_id;
@@ -413,6 +416,7 @@ class Admin extends Controller
                 ]);
             }
         } catch (\Throwable $th) {
+            dd($th);
             return back()->with('error', 'Failed to create film');
         }
 

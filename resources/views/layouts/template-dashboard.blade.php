@@ -75,7 +75,7 @@
                     <span>Session</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="">
+                <a class="nav-link" href="{{ route('film') }}">
                     <i class="fas fa-fw fa-video"></i>
                     <span>Film</span></a>
             </li>
