@@ -62,6 +62,8 @@ class Dashboard extends Controller
             $user->whatsapp = $request->whatsapp;
             $user->email = $request->email;
             $user->save();
+
+            Auth::setUser($user);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update profile, please try again');
         }
