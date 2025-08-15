@@ -57,13 +57,11 @@ class Dashboard extends Controller
         }
 
         try {
-            $user = User::where('id', Auth::user()->id)->first();
-            $user->name = $request->name;
-            $user->whatsapp = $request->whatsapp;
-            $user->email = $request->email;
-            $user->save();
-
-            Auth::setUser($user);
+            User::where('id', Auth::user()->id)->update([
+                'name'     => $request->name,
+                'whatsapp' => $request->whatsapp,
+                'email'    => $request->email
+            ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update profile, please try again');
         }
