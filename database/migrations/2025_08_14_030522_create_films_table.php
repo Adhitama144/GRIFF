@@ -20,7 +20,7 @@ return new class extends Migration
                 ->onDelete('cascade');
             $table->string('title')->nullable(false);
             $table->text('description')->nullable(false);
-            $table->string('poster_url')->nullable(false);
+            $table->string('poster_url')->nullable(true);
             $table->bigInteger('reference_id')->unsigned()->unique();
             $table->timestamps();
         });
