@@ -14,6 +14,11 @@
                             <h1 class="h3 text-gray-900">Create an Account!</h1>
                             <p class="mb-4">Before you get started, you need to create an account!</p>
                         </div>
+                        @if(session('error'))
+                        <div class="alert alert-danger">
+                            {{ session('error') }}
+                        </div>
+                        @endif
                         <form class="user" method="POST" action="{{ route('register.handle') }}">
                             @csrf
                             <div class="form-group row">

@@ -15,6 +15,11 @@
                                 <h1 class="h3 text-gray-900">Welcome Back!</h1>
                                 <p class="mb-4">Please login to your account.</p>
                             </div>
+                            @if(session('error'))
+                            <div class="alert alert-danger">
+                                {{ session('error') }}
+                            </div>
+                            @endif
                             <form class="user" method="POST" action="{{ route('login.handle') }}">
                                 @csrf
                                 <div class="form-group">

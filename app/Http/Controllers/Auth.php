@@ -23,14 +23,14 @@ class Auth extends Controller
 
         if ($validator->fails()) {
             return back()
-                ->withErrors(['login' => $validator->errors()->first()])
+                ->with('error', $validator->errors()->first())
                 ->withInput();
         }
 
         $user = User::where('email', $request->email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
-            return back()->with('login', 'Invalid email or password');
+            return back()->with('error', 'Invalid email or password');
         }
 
         Auth::login($user);
@@ -55,7 +55,7 @@ class Auth extends Controller
 
         if ($validator->fails()) {
             return back()
-                ->withErrors(['register' => $validator->errors()->first()])
+                ->with('error', $validator->errors()->first())
                 ->withInput();
         }
 
@@ -68,7 +68,7 @@ class Auth extends Controller
         ]);
 
         if (!$user) {
-            return back()->with('register', 'Failed to register, please try again');
+            return back()->with('error', 'Failed to register, please try again');
         }
 
         Auth::login($user);
