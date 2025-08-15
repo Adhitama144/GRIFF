@@ -55,7 +55,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/user-delete', [Admin::class, 'user_delete'])->name('user.delete');
 
     Route::get('/film', [Admin::class, 'film'])->name('film');
-    Route::get('/film/data', [Admin::class, 'film_data'])->name('film.data');
+    Route::get('/film/cards', [Admin::class, 'film_cards'])->name('film.cards');
     Route::get('/film/data/{id}', [Admin::class, 'film_data_id'])->name('film.data.id');
     Route::post('/film-create', [Admin::class, 'film_create'])->name('film.create');
     Route::post('/film-update', [Admin::class, 'film_update'])->name('film.update');

@@ -9,6 +9,7 @@ use App\Models\Session;
 use App\Models\Film;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Http;
 
@@ -329,35 +330,28 @@ class Admin extends Controller
         return view('film', ['sessions' => $sessions]);
     }
 
-    public function film_data()
+    public function film_cards(Request $request)
     {
+        $perPage = 10;
         $query = Film::with('session')->orderBy('created_at', 'desc');
 
-        return DataTables::of($query)
-            ->addIndexColumn()
-            ->addColumn('id', function ($film) {
-                return $film->id;
-            })
-            ->addColumn('action', function ($film) {
-                return '<div class="d-flex">
-                            <button type="button" class="btn btn-warning btn-rounded" 
-                                style="color: #ffffff; margin-right: 10px" 
-                                data-toggle="modal" 
-                                data-target="#EditFilmModal" 
-                                data-id="' . $film->id . '">
-                                <i class="fa fa-edit"></i>
-                            </button>
-                            <button type="button" class="btn btn-danger btn-rounded" 
-                                style="color: #ffffff" 
-                                data-toggle="modal" 
-                                data-target="#DeleteFilmModal" 
-                                data-id="' . $film->id . '">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </div>';
-            })
-            ->rawColumns(['action'])
-            ->make(true);
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where('title', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%")
+                ->orWhereHas('session', function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%");
+                });
+        }
+
+        $films = $query->paginate($perPage);
+
+        $films->getCollection()->transform(function ($film) {
+            $film->description = Str::limit($film->description, 100);
+            return $film;
+        });
+
+        return response()->json($films);
     }
 
     public function film_data_id($id)
@@ -410,13 +404,12 @@ class Admin extends Controller
             ]);
 
             if ($response->successful()) {
-                $poster_url = $response->json()['url'];
+                $poster_url = $response->json()['data']['file_url'];
                 Film::where('id', $film->id)->update([
                     'poster_url' => $poster_url,
                 ]);
             }
         } catch (\Throwable $th) {
-            dd($th);
             return back()->with('error', 'Failed to create film');
         }
 
@@ -431,12 +424,14 @@ class Admin extends Controller
                 'edit_title' => 'required|string|max:255',
                 'edit_description' => 'required|string|max:255',
                 'edit_poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+                'edit_session_id' => 'required|string|exists:sessions,id',
             ]);
         } else {
             $validator = Validator::make($request->all(), [
                 'edit_id' => 'required|string',
                 'edit_title' => 'required|string|max:255',
                 'edit_description' => 'required|string|max:255',
+                'edit_session_id' => 'required|string|exists:sessions,id',
             ]);
         }
 
@@ -468,17 +463,20 @@ class Admin extends Controller
                 ]);
 
                 Film::where('id', $request->edit_id)->update([
-                    'title' => $request->edit_name,
+                    'title' => $request->edit_title,
                     'description' => $request->edit_description,
-                    'poster_url' => $response->json()['url'],
+                    'poster_url' => $response->json()['data']['file_url'],
+                    'session_id' => $request->edit_session_id,
                 ]);
             } else {
                 Film::where('id', $request->edit_id)->update([
-                    'title' => $request->edit_name,
+                    'title' => $request->edit_title,
                     'description' => $request->edit_description,
+                    'session_id' => $request->edit_session_id,
                 ]);
             }
         } catch (\Throwable $th) {
+            dd($th);
             return back()->with('error', 'Failed to update film');
         }
 

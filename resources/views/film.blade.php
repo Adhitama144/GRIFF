@@ -41,7 +41,7 @@
                     </div>
                     <div class="form-group mb-3">
                         <label>Session</label>
-                        <select class="form-control" name="session_id" id="session_id">
+                        <select class="form-control" name="session_id" id="session_id" required>
                             @foreach ($sessions as $item)
                             <option value="{{ $item->id }}">{{ $item->name }}</option>
                             @endforeach
@@ -74,17 +74,18 @@
 
                 <form method="post" action="{{ route('film.update') }}">
                     @csrf
+                    <input type="hidden" id="edit_id" name="edit_id">
                     <div class="form-group">
                         <label>Title</label>
-                        <input class="form-control" type="text" name="edit_title" required>
+                        <input class="form-control" type="text" id="edit_title" name="edit_title" required>
                     </div>
                     <div class="form-group">
                         <label>Description</label>
-                        <input class="form-control" type="text" name="edit_description" required>
+                        <input class="form-control" type="text" id="edit_description" name="edit_description" required>
                     </div>
                     <div class="form-group mb-3">
                         <label>Session</label>
-                        <select class="form-control" name="edit_session_id" id="edit_session_id">
+                        <select class="form-control" name="edit_session_id" id="edit_session_id" required>
                             @foreach ($sessions as $item)
                             <option value="{{ $item->id }}">{{ $item->name }}</option>
                             @endforeach
@@ -131,12 +132,81 @@
             <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#CreateNewFilm">Create New Film</button>
         </div>
     </div>
-    <div class="card-body">
-
+    <div class="card-body px-5">
+        <div class="mb-3">
+            <input type="text" id="search" class="form-control" placeholder="Search...">
+        </div>
+        <div id="film-cards" class="row"></div>
+        <div class="d-flex justify-content-center mt-3 ml-3" id="pagination"></div>
     </div>
 </div>
 
 <script>
+    let currentPage = 1;
+
+    function formatIndo(datetime) {
+        const date = new Date(datetime);
+
+        const bulan = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = bulan[date.getMonth()];
+        const year = date.getFullYear();
+        const hour = String(date.getHours()).padStart(2, '0');
+        const minute = String(date.getMinutes()).padStart(2, '0');
+
+        return `${day} ${month} ${year} | ${hour}:${minute}`;
+    }
+
+    function loadFilms(page = 1, search = '') {
+        $.get('/film/cards', {
+            page: page,
+            search: search
+        }, function(data) {
+            let cards = '';
+            data.data.forEach(film => {
+                cards += `
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow h-100">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">${film.title}</h6>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <img class="card-img-top mb-3" src="${film.poster_url}" alt="${film.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover;">
+                            <p class="text-truncate-line">${film.description}</p>
+                            <p class="text-muted">${film.session.name}</p>
+                            <div class="mt-auto d-flex justify-content-end">
+                                <button class="btn btn-warning btn-sm" data-toggle="modal" data-target="#EditFilmModal" data-id="${film.id}" style="margin-right: 10px"><i class="fa fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#DeleteFilmModal" data-id="${film.id}"><i class="fa fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            });
+
+            $('#film-cards').html(cards);
+
+            let pagination = '';
+            if (data.last_page > 1) {
+                for (let i = 1; i <= data.last_page; i++) {
+                    pagination += `<button class="btn btn-sm btn-${i == data.current_page ? 'primary' : 'light'} mx-1" onclick="loadFilms(${i}, '${search}')">${i}</button>`;
+                }
+            }
+            $('#pagination').html(pagination);
+        });
+    }
+
+    loadFilms();
+
+    $('#search').on('input', function() {
+        let search = $(this).val();
+        loadFilms(1, search);
+    });
+
     $(document).on('click', '[data-target="#EditFilmModal"]', function() {
         let id = $(this).data('id');
 
@@ -149,9 +219,10 @@
             $('#edit_id').val(data.id);
             $('#edit_title').val(data.title);
             $('#edit_description').val(data.description);
+            $('#edit_session_id').val(data.session_id);
 
             $('.loading-spinner').hide();
-            $('#EditUserModal form').fadeIn();
+            $('#EditFilmModal form').fadeIn();
         });
     });
 
