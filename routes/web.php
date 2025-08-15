@@ -39,19 +39,21 @@ Route::middleware('auth')->group(function () {
 });
 
 // only for session role admin
-Route::get('/session', [Admin::class, 'session'])->name('session');
-Route::get('/session/data', [Admin::class, 'session_data'])->name('session.data');
-Route::get('/session/data/{id}', [Admin::class, 'session_data_id'])->name('session.data.id');
-Route::post('/session-create', [Admin::class, 'session_create'])->name('session.create');
-Route::post('/session-update', [Admin::class, 'session_update'])->name('session.update');
-Route::post('/session-delete', [Admin::class, 'session_delete'])->name('session.delete');
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/session', [Admin::class, 'session'])->name('session');
+    Route::get('/session/data', [Admin::class, 'session_data'])->name('session.data');
+    Route::get('/session/data/{id}', [Admin::class, 'session_data_id'])->name('session.data.id');
+    Route::post('/session-create', [Admin::class, 'session_create'])->name('session.create');
+    Route::post('/session-update', [Admin::class, 'session_update'])->name('session.update');
+    Route::post('/session-delete', [Admin::class, 'session_delete'])->name('session.delete');
 
-Route::get('/user', [Admin::class, 'user'])->name('user');
-Route::get('/user/data', [Admin::class, 'user_data'])->name('user.data');
-Route::get('/user/data/{id}', [Admin::class, 'user_data_id'])->name('user.data.id');
-Route::post('/user-create', [Admin::class, 'user_create'])->name('user.create');
-Route::post('/user-update', [Admin::class, 'user_update'])->name('user.update');
-Route::post('/user-delete', [Admin::class, 'user_delete'])->name('user.delete');
+    Route::get('/user', [Admin::class, 'user'])->name('user');
+    Route::get('/user/data', [Admin::class, 'user_data'])->name('user.data');
+    Route::get('/user/data/{id}', [Admin::class, 'user_data_id'])->name('user.data.id');
+    Route::post('/user-create', [Admin::class, 'user_create'])->name('user.create');
+    Route::post('/user-update', [Admin::class, 'user_update'])->name('user.update');
+    Route::post('/user-delete', [Admin::class, 'user_delete'])->name('user.delete');
+});
 
 // Route::get('/film', [Admin::class, 'film'])->name('film');
 // Route::get('/film/data', [Admin::class, 'film_data'])->name('film.data');
