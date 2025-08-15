@@ -145,7 +145,7 @@
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <div class="d-flex justify-content-end">
-            <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#CreateNewUser">Create New User</button>
+            <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#CreateNewUser">Create New User Checker</button>
         </div>
     </div>
     <div class="card-body">
