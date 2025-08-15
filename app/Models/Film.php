@@ -28,6 +28,11 @@ class Film extends Model
             if (empty($model->{$model->getKeyName()})) {
                 $model->{$model->getKeyName()} = (string) Str::uuid();
             }
+
+            if (!$model->reference_id) {
+                $lastId = static::max('reference_id') ?? 0;
+                $model->reference_id = $lastId + 1;
+            }
         });
     }
 
