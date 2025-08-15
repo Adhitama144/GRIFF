@@ -1,6 +1,6 @@
 @extends('layouts.template-dashboard')
 
-@section('title', 'session')
+@section('title', 'Session')
 
 @section('content')
 @if (session('success'))

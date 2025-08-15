@@ -48,7 +48,7 @@
                     <span>Film</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="">
+                <a class="nav-link" href="{{ route('user') }}">
                     <i class="fas fa-fw fa-users"></i>
                     <span>User</span></a>
             </li>

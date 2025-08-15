@@ -34,3 +34,10 @@ Route::get('/session/data/{id}', [Admin::class, 'session_data_id'])->name('sessi
 Route::post('/session-create', [Admin::class, 'session_create'])->name('session.create');
 Route::post('/session-update', [Admin::class, 'session_update'])->name('session.update');
 Route::post('/session-delete', [Admin::class, 'session_delete'])->name('session.delete');
+
+Route::get('/user', [Admin::class, 'user'])->name('user');
+Route::get('/user/data', [Admin::class, 'user_data'])->name('user.data');
+Route::get('/user/data/{id}', [Admin::class, 'user_data_id'])->name('user.data.id');
+Route::post('/user-create', [Admin::class, 'user_create'])->name('user.create');
+Route::post('/user-update', [Admin::class, 'user_update'])->name('user.update');
+Route::post('/user-delete', [Admin::class, 'user_delete'])->name('user.delete');
