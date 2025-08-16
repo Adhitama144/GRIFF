@@ -29,11 +29,11 @@
                     @csrf
                     <div class="form-group">
                         <label>Title</label>
-                        <input class="form-control" type="text" name="title" required>
+                        <input class="form-control" type="text" name="title" required placeholder="Enter Title">
                     </div>
                     <div class="form-group">
                         <label>Description</label>
-                        <input class="form-control" type="text" name="description" required>
+                        <input class="form-control" type="text" name="description" required placeholder="Enter Description">
                     </div>
                     <div class="form-group">
                         <label>Poster</label>
@@ -77,11 +77,11 @@
                     <input type="hidden" id="edit_id" name="edit_id">
                     <div class="form-group">
                         <label>Title</label>
-                        <input class="form-control" type="text" id="edit_title" name="edit_title" required>
+                        <input class="form-control" type="text" id="edit_title" name="edit_title" required placeholder="Enter Title">
                     </div>
                     <div class="form-group">
                         <label>Description</label>
-                        <input class="form-control" type="text" id="edit_description" name="edit_description" required>
+                        <input class="form-control" type="text" id="edit_description" name="edit_description" required placeholder="Enter Description">
                     </div>
                     <div class="form-group">
                         <label>Poster (Optional)</label>

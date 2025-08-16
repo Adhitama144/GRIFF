@@ -17,7 +17,10 @@ return new class extends Migration
             $table->dateTime('start_time')->nullable(false);
             $table->dateTime('end_time')->nullable(false);
             $table->string('location')->nullable(false);
+            $table->string('room')->nullable(false);
             $table->integer('qty')->nullable(false);
+            $table->string('poster_url')->nullable(true);
+            $table->integer('id_file_cdn')->nullable(true);
             $table->timestamps();
         });
     }

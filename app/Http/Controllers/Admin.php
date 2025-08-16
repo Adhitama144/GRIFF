@@ -26,9 +26,11 @@ class Admin extends Controller
             'id',
             'name',
             'location',
+            'room',
             'qty',
             'start_time',
             'end_time',
+            'poster_url',
         ])->orderBy('created_at', 'desc');
 
         return DataTables::of($query)
@@ -48,6 +50,13 @@ class Admin extends Controller
             })
             ->addColumn('action', function ($session) {
                 return '<div class="d-flex">
+                            <button type="button" class="btn btn-primary btn-rounded" 
+                                style="color: #ffffff; margin-right: 10px" 
+                                data-toggle="modal" 
+                                data-target="#PosterSessionModal" 
+                                data-id="' . $session->poster_url . '">
+                                <i class="fa fa-image"></i>
+                            </button>
                             <button type="button" class="btn btn-warning btn-rounded" 
                                 style="color: #ffffff; margin-right: 10px" 
                                 data-toggle="modal" 
@@ -77,11 +86,13 @@ class Admin extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'location' => 'required|string|max:255',
+            'room' => 'required|string|max:255',
             'quantity' => 'required|integer|min:1',
             'start_date' => 'required|date',
             'start_time' => 'required|date_format:H:i',
             'end_date' => 'required|date',
             'end_time' => 'required|date_format:H:i',
+            'poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         if ($validator->fails()) {
@@ -101,14 +112,45 @@ class Admin extends Controller
                 $request->end_date . ' ' . $request->end_time
             )->format('Y-m-d H:i:s');
 
-            Session::create([
+            $session = Session::create([
                 'name' => $request->name,
                 'location' => $request->location,
+                'room' => $request->room,
                 'qty' => $request->quantity,
                 'start_time' => $start_time,
                 'end_time' => $end_time
             ]);
+
+            $poster = $request->file('poster');
+            $reference_id = $session->id;
+
+            $CDN_SOURCE = env('CDN_SOURCE');
+            $CDN_API_KEY = env('CDN_API_KEY');
+
+            $response = Http::attach(
+                'file',
+                file_get_contents($poster->getRealPath()),
+                $poster->getClientOriginalName()
+            )->post('https://cdn.spasimovingimage.com/api/v1/file-url', [
+                'categories' => 'image',
+                'source' => $CDN_SOURCE,
+                'api_key' => $CDN_API_KEY,
+                'reference_id' => $reference_id,
+            ]);
+
+            if ($response->successful()) {
+                $poster_url = $response->json()['data']['file_url'];
+                $id_file_cdn = $response->json()['data']['id'];
+                Session::where('id', $session->id)->update([
+                    'poster_url' => $poster_url,
+                    'id_file_cdn' => $id_file_cdn
+                ]);
+            } else {
+                Session::where('id', $session->id)->delete();
+                return back()->with('error', 'Failed to create session');
+            }
         } catch (\Throwable $th) {
+            Session::where('id', $session->id)->delete();
             return back()->with('error', 'Failed to create session');
         }
 
@@ -117,16 +159,32 @@ class Admin extends Controller
 
     public function session_update(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'edit_id' => 'required|string',
-            'edit_name' => 'required|string|max:255',
-            'edit_location' => 'required|string|max:255',
-            'edit_quantity' => 'required|integer|min:1',
-            'edit_start_date' => 'required|date',
-            'edit_start_time' => 'required|date_format:H:i',
-            'edit_end_date' => 'required|date',
-            'edit_end_time' => 'required|date_format:H:i',
-        ]);
+        if ($request->hasFile('edit_poster') && $request->file('edit_poster')->isValid()) {
+            $validator = Validator::make($request->all(), [
+                'edit_id' => 'required|string',
+                'edit_name' => 'required|string|max:255',
+                'edit_location' => 'required|string|max:255',
+                'edit_room' => 'required|string|max:255',
+                'edit_quantity' => 'required|integer|min:1',
+                'edit_start_date' => 'required|date',
+                'edit_start_time' => 'required|date_format:H:i',
+                'edit_end_date' => 'required|date',
+                'edit_end_time' => 'required|date_format:H:i',
+                'edit_poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            ]);
+        } else {
+            $validator = Validator::make($request->all(), [
+                'edit_id' => 'required|string',
+                'edit_name' => 'required|string|max:255',
+                'edit_location' => 'required|string|max:255',
+                'edit_room' => 'required|string|max:255',
+                'edit_quantity' => 'required|integer|min:1',
+                'edit_start_date' => 'required|date',
+                'edit_start_time' => 'required|date_format:H:i',
+                'edit_end_date' => 'required|date',
+                'edit_end_time' => 'required|date_format:H:i',
+            ]);
+        }
 
         if ($validator->fails()) {
             return back()
@@ -145,15 +203,46 @@ class Admin extends Controller
                 $request->edit_end_date . ' ' . $request->edit_end_time
             )->format('Y-m-d H:i:s');
 
-            Session::where('id', $request->edit_id)->update(
-                [
-                    'name' => $request->edit_name,
-                    'location' => $request->edit_location,
-                    'qty' => $request->edit_quantity,
-                    'start_time' => $start_time,
-                    'end_time' => $end_time
-                ]
-            );
+            if ($request->hasFile('edit_poster') && $request->file('edit_poster')->isValid()) {
+                $CDN_SOURCE = env('CDN_SOURCE');
+                $CDN_API_KEY = env('CDN_API_KEY');
+
+                $refference_id = $request->edit_id;
+                Http::delete('https://cdn.spasimovingimage.com/api/v1/file-url/' . $CDN_SOURCE . '/' . $refference_id . '/image');
+
+                $poster = $request->file('edit_poster');
+
+                $response = Http::attach(
+                    'file',
+                    file_get_contents($poster->getRealPath()),
+                    $poster->getClientOriginalName()
+                )->post('https://cdn.spasimovingimage.com/api/v1/file-url', [
+                    'categories' => 'image',
+                    'source' => $CDN_SOURCE,
+                    'api_key' => $CDN_API_KEY,
+                    'reference_id' => $refference_id,
+                ]);
+
+                if ($response->successful()) {
+                    $poster_url = $response->json()['data']['file_url'];
+                    $id_file_cdn = $response->json()['data']['id'];
+                    Session::where('id', $request->edit_id)->update([
+                        'poster_url' => $poster_url,
+                        'id_file_cdn' => $id_file_cdn
+                    ]);
+                } else {
+                    return back()->with('error', 'Failed to update poster');
+                }
+            }
+
+            Session::where('id', $request->edit_id)->update([
+                'name' => $request->edit_name,
+                'location' => $request->edit_location,
+                'room' => $request->edit_room,
+                'qty' => $request->edit_quantity,
+                'start_time' => $start_time,
+                'end_time' => $end_time
+            ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update session');
         }
@@ -246,8 +335,7 @@ class Admin extends Controller
                 'session_id' => $request->session_id,
             ]);
 
-            $refference_id = $film->reference_id;
-
+            $refference_id = $film->id;
             $poster = $request->file('poster');
 
             $CDN_SOURCE = env('CDN_SOURCE');
@@ -266,11 +354,17 @@ class Admin extends Controller
 
             if ($response->successful()) {
                 $poster_url = $response->json()['data']['file_url'];
+                $id_file_cdn = $response->json()['data']['id'];
                 Film::where('id', $film->id)->update([
                     'poster_url' => $poster_url,
+                    'id_file_cdn' => $id_file_cdn
                 ]);
+            } else {
+                Film::where('id', $film->id)->delete();
+                return back()->with('error', 'Failed to create poster');
             }
         } catch (\Throwable $th) {
+            Film::where('id', $film->id)->delete();
             return back()->with('error', 'Failed to create film');
         }
 
@@ -307,7 +401,7 @@ class Admin extends Controller
                 $CDN_SOURCE = env('CDN_SOURCE');
                 $CDN_API_KEY = env('CDN_API_KEY');
 
-                $refference_id = Film::where('id', $request->edit_id)->first()->reference_id;
+                $refference_id = $request->edit_id;
                 Http::delete('https://cdn.spasimovingimage.com/api/v1/file-url/' . $CDN_SOURCE . '/' . $refference_id . '/image');
 
                 $poster = $request->file('edit_poster');
@@ -339,7 +433,6 @@ class Admin extends Controller
                 'session_id' => $request->edit_session_id,
             ]);
         } catch (\Throwable $th) {
-            dd($th);
             return back()->with('error', 'Failed to update film');
         }
 

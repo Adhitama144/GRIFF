@@ -19,6 +19,7 @@ class Session extends Model
         'end_time',
         'location',
         'qty',
+        'room'
     ];
 
     protected static function boot()

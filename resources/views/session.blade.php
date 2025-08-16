@@ -25,7 +25,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form method="post" action="{{ route('session.create') }}">
+                <form method="post" action="{{ route('session.create') }}" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
                         <label for="name">Session Name</label>
@@ -34,6 +34,10 @@
                     <div class="form-group">
                         <label for="location">Location</label>
                         <input class="form-control" type="text" name="location" id="location" placeholder="Enter Location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room">Room</label>
+                        <input class="form-control" type="text" name="room" id="room" placeholder="Enter Room" required>
                     </div>
                     <div class="form-group">
                         <label for="quantity">Quantity</label>
@@ -57,11 +61,32 @@
                             <input class="form-control" type="time" name="end_time" id="end_time">
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label>Poster</label>
+                        <input class="form-control-file" type="file" name="poster" required accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                    </div>
                     <div class="d-flex justify-content-end">
                         <button class="btn btn-primary" type="submit">Create</button>
                         <button class="btn btn-secondary ml-2" type="button" data-dismiss="modal">Cancel</button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Poster Session -->
+<div class="modal fade" id="PosterSessionModal" tabindex="-1" role="dialog" aria-labelledby="PosterSessionModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="PosterModalLabel">Poster Session</h5>
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img src="" alt="" id="poster" class="img-fluid">
             </div>
         </div>
     </div>
@@ -78,7 +103,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form method="post" action="{{ route('session.update') }}">
+                <form method="post" action="{{ route('session.update') }}" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="edit_id" id="edit_id">
                     <div class="form-group">
@@ -88,6 +113,10 @@
                     <div class="form-group">
                         <label for="location">Location</label>
                         <input class="form-control" type="text" name="edit_location" id="edit_location" placeholder="Enter Location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room">Room</label>
+                        <input class="form-control" type="text" name="edit_room" id="edit_room" placeholder="Enter Room" required>
                     </div>
                     <div class="form-group">
                         <label for="quantity">Quantity</label>
@@ -110,6 +139,10 @@
                         <div class="col">
                             <input class="form-control" type="time" name="edit_end_time" id="edit_end_time">
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Poster (Optional)</label>
+                        <input class="form-control-file" type="file" name="edit_poster" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
                     </div>
                     <div class="d-flex justify-content-end">
                         <button class="btn btn-primary" type="submit">Update</button>
@@ -160,6 +193,7 @@
                         <th>NO</th>
                         <th>NAME</th>
                         <th>LOCATION</th>
+                        <th>ROOM</th>
                         <th>QUANTITY</th>
                         <th>START TIME</th>
                         <th>END TIME</th>
@@ -194,6 +228,10 @@
                     name: 'location'
                 },
                 {
+                    data: 'room',
+                    name: 'room'
+                },
+                {
                     data: 'qty',
                     name: 'qty'
                 },
@@ -221,6 +259,12 @@
         });
     });
 
+    $(document).on('click', '[data-target="#PosterSessionModal"]', function() {
+        let id = $(this).data('id');
+        $('#poster').attr('src', `${id}`);
+        $('#PosterSessionModal').modal('show');
+    });
+
     $(document).on('click', '[data-target="#EditSessionModal"]', function() {
         let id = $(this).data('id');
 
@@ -244,6 +288,7 @@
             $('#edit_id').val(data.id);
             $('#edit_name').val(data.name);
             $('#edit_location').val(data.location);
+            $('#edit_room').val(data.room);
             $('#edit_quantity').val(data.qty);
             $('#edit_start_date').val(data.start_time.split(' ')[0]);
             $('#edit_start_time').val(data.start_time.split(' ')[1].substring(0, 5));
