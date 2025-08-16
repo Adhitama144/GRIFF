@@ -13,14 +13,6 @@ Route::get('/home', function () {
     return view('home');
 });
 
-Route::get('/jadwal', function () {
-    return view('jadwal');
-});
-
-Route::get('/tentang', function () {
-    return view('tentang');
-});
-
 // only for guest without session
 Route::middleware('guest')->group(function () {
     Route::get('/login', [Auth::class, 'login'])->name('login');
