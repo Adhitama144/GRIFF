@@ -77,6 +77,7 @@
         .nav-link {
             color: var(--griff-white) !important;
             margin-left: 12px;
+            border-radius: 0.5rem;
             font-size: 20px;
         }
 
@@ -108,7 +109,6 @@
         .btn-accent {
             background: var(--griff-pink);
             color: #122033;
-            border: none;
             font-weight: 700;
             padding: .8rem 1.25rem;
             border-radius: .8rem;
