@@ -7,6 +7,11 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
+use App\Models\Film;
+use App\Models\Session;
+use App\Models\Ticket;
+use App\Models\Vote;
+use Illuminate\Support\Facades\DB;
 
 class Dashboard extends Controller
 {
@@ -23,7 +28,17 @@ class Dashboard extends Controller
 
     private function DashboardAdmin()
     {
-        return view('dashboard');
+        $totalUsers = User::count();
+        $totalFilms = Film::count();
+        $totalSessions = Session::count();
+        $totalTickets = Ticket::count();
+
+        return view('dashboard-admin', [
+            'totalUsers' => $totalUsers,
+            'totalFilms' => $totalFilms,
+            'totalSessions' => $totalSessions,
+            'totalTickets' => $totalTickets
+        ]);
     }
 
     private function DashboardChecker()
