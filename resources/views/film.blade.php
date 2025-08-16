@@ -72,7 +72,7 @@
                     <p class="mt-2 mb-0">Memuat data...</p>
                 </div>
 
-                <form method="post" action="{{ route('film.update') }}">
+                <form method="post" action="{{ route('film.update') }}" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" id="edit_id" name="edit_id">
                     <div class="form-group">
