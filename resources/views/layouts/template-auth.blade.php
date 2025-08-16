@@ -11,7 +11,7 @@
     @include('layouts.script_js_css')
 </head>
 
-<body class="bg-gradient-primary">
+<body class="bg-primary">
     <div class="container">
         @yield('content')
     </div>
