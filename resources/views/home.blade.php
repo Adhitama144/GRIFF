@@ -190,10 +190,16 @@
                     <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
                     <li class="nav-item"><a class="nav-link" href="#jadwal">Jadwal</a></li>
                     <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    @if(Auth::check())
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-lg btn-light" href="{{ route('dashboard') }}"><B>Dashboard</B></a>
+                    </li>
+                    @else
                     <li class="nav-item ms-lg-2">
                         <a class="btn btn-lg btn-light" href="{{ route('login') }}"><B>Login</B></a>
                         <a class="btn btn-lg btn-outline-light" href="{{ route('register') }}"><b>Register</b></a>
                     </li>
+                    @endif
                 </ul>
             </div>
         </div>

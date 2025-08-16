@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="voting film online">
     <meta name="author" content="yuhlez">
-    <title>Evote - @yield('title')</title>
+    <title>GRIFF - @yield('title')</title>
     @include('layouts.script_js_css')
 </head>
 
