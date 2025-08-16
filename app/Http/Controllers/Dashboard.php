@@ -93,7 +93,7 @@ class Dashboard extends Controller
 
         try {
             $user = User::where('id', Auth::user()->id)->first();
-            $user->password = $request->password;
+            $user->password = $request->NewPassword;
             $user->save();
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update password, please try again');

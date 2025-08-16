@@ -83,6 +83,10 @@
                         <label>Description</label>
                         <input class="form-control" type="text" id="edit_description" name="edit_description" required>
                     </div>
+                    <div class="form-group">
+                        <label>Poster (Optional)</label>
+                        <input class="form-control-file" type="file" name="edit_poster" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                    </div>
                     <div class="form-group mb-3">
                         <label>Session</label>
                         <select class="form-control" name="edit_session_id" id="edit_session_id" required>

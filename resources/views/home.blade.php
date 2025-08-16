@@ -196,7 +196,7 @@
                     </li>
                     @else
                     <li class="nav-item ms-lg-2">
-                        <a class="btn btn-lg btn-light" href="{{ route('login') }}"><B>Login</B></a>
+                        <a class="btn btn-lg btn-light me-2" href="{{ route('login') }}"><B>Login</B></a>
                         <a class="btn btn-lg btn-outline-light" href="{{ route('register') }}"><b>Register</b></a>
                     </li>
                     @endif
