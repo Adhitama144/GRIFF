@@ -320,7 +320,7 @@ class Admin extends Controller
                     'categories' => 'image',
                     'source' => $CDN_SOURCE,
                     'api_key' => $CDN_API_KEY,
-                    'reference_id' => $request->edit_id,
+                    'reference_id' => $refference_id,
                 ]);
 
                 if ($response->successful()) {
