@@ -249,7 +249,6 @@
                             <p class="session-meta mt-3">
                                 Lokasi: {{ $item->location }} <br>
                                 Jam: {{ $item->time }} WIB
-
                             </p>
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="text-end">
@@ -299,11 +298,10 @@
         </div>
     </section>
 
-
     <!-- Footer singkat -->
     <footer class="py-4">
         <div class="container text-center small text-muted">
-            &copy; 2025 <a href="yuhlez.com">YUHLEZ Software House</a>
+            &copy; 2025 <a target="_blank" href="https://yuhlez.com">YUHLEZ Software House</a>
         </div>
     </footer>
 
