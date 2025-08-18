@@ -90,109 +90,152 @@
 </div>
 
 <div class="row">
-    <!-- Area Chart -->
-    <div class="col-xl-8 col-lg-7">
-        <div class="card shadow mb-4">
-            <!-- Card Header - Dropdown -->
-            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                <h6 class="m-0 font-weight-bold text-primary">Earnings Overview</h6>
-            </div>
-            <!-- Card Body -->
-            <div class="card-body">
-                <div class="chart-area">
-                    <div class="chartjs-size-monitor">
-                        <div class="chartjs-size-monitor-expand">
-                            <div class=""></div>
-                        </div>
-                        <div class="chartjs-size-monitor-shrink">
-                            <div class=""></div>
-                        </div>
-                    </div>
-                    <canvas id="myAreaChart" width="1020" height="480" style="display: block; width: 340px; height: 160px;" class="chartjs-render-monitor"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pie Chart -->
+    <!-- Pie Chart: Ticket Selling -->
     <div class="col-xl-4 col-lg-5">
         <div class="card shadow mb-4">
-            <!-- Card Header - Dropdown -->
+            <!-- Card Header -->
             <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                <h6 class="m-0 font-weight-bold text-primary">Revenue Sources</h6>
+                <h6 class="m-0 font-weight-bold text-primary">Ticket Selling</h6>
                 <div class="dropdown no-arrow">
-                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
                         <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
                     </a>
-                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in" aria-labelledby="dropdownMenuLink">
-                        <div class="dropdown-header">Dropdown Header:</div>
-                        <a class="dropdown-item" href="#">Action</a>
-                        <a class="dropdown-item" href="#">Another action</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Something else here</a>
-                    </div>
                 </div>
             </div>
+
             <!-- Card Body -->
             <div class="card-body">
+                @php
+                $sumTickets = collect($ticketChart['data'] ?? [])->sum();
+                @endphp
+
+                @if($sumTickets > 0)
                 <div class="chart-pie pt-4 pb-2">
-                    <div class="chartjs-size-monitor">
-                        <div class="chartjs-size-monitor-expand">
-                            <div class=""></div>
-                        </div>
-                        <div class="chartjs-size-monitor-shrink">
-                            <div class=""></div>
-                        </div>
-                    </div>
-                    <canvas id="myPieChart" width="1020" height="624" style="display: block; width: 340px; height: 208px;" class="chartjs-render-monitor"></canvas>
+                    <canvas id="myPieChart" class="chartjs-render-monitor"></canvas>
                 </div>
-                <div class="mt-4 text-center small">
-                    <span class="mr-2">
-                        <i class="fas fa-circle text-primary"></i> Direct
-                    </span>
-                    <span class="mr-2">
-                        <i class="fas fa-circle text-success"></i> Social
-                    </span>
-                    <span class="mr-2">
-                        <i class="fas fa-circle text-info"></i> Referral
-                    </span>
+                <div id="ticketLegend" class="mt-4 text-center small"></div>
+                @else
+                <div class="text-center text-muted py-5">
+                    Belum ada data tiket untuk ditampilkan.
                 </div>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <!-- Voting Progress -->
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow mb-4 h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Film Voting</h6>
+            </div>
+            <div class="card-body">
+                @php
+                $voteData = collect($voteChart['data'] ?? []);
+                $voteSum = max($voteData->sum(), 0); // total semua vote
+                $voteCount = $voteData->count();
+                @endphp
+
+                @if($voteCount === 0)
+                <div class="text-center text-muted py-5">
+                    Belum ada data voting untuk ditampilkan.
+                </div>
+                @else
+                @foreach($voteChart['labels'] as $i => $film)
+                @php
+                $votes = $voteChart['data'][$i] ?? 0;
+                // Persentase sebagai porsi dari total vote (semua bar share total 100%)
+                $percent = $voteSum > 0 ? round(($votes / $voteSum) * 100) : 0;
+
+                // Variasi warna bootstrap bergilir (dinamis, tidak hardcode tetap)
+                $bs = ['bg-primary','bg-success','bg-info','bg-warning','bg-danger','bg-secondary','bg-dark'];
+                $barClass = $bs[$i % count($bs)];
+                @endphp
+
+                <h4 class="small font-weight-bold">
+                    {{ $film }}
+                    <span class="float-right">{{ $votes }} vote{{ $votes==1?'':'s' }} ({{ $percent }}%)</span>
+                </h4>
+                <div class="progress mb-4">
+                    <div class="progress-bar {{ $barClass }}" role="progressbar"
+                        style="width: {{ $percent }}%"
+                        aria-valuenow="{{ $percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                @endforeach
+                @endif
             </div>
         </div>
     </div>
 </div>
 
-<div class="row">
-    <!-- Content Column -->
-    <div class="col-lg-6 mb-4">
-        <!-- Project Card Example -->
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Projects</h6>
-            </div>
-            <div class="card-body">
-                <h4 class="small font-weight-bold">Server Migration <span class="float-right">20%</span></h4>
-                <div class="progress mb-4">
-                    <div class="progress-bar bg-danger" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                <h4 class="small font-weight-bold">Sales Tracking <span class="float-right">40%</span></h4>
-                <div class="progress mb-4">
-                    <div class="progress-bar bg-warning" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                <h4 class="small font-weight-bold">Customer Database <span class="float-right">60%</span></h4>
-                <div class="progress mb-4">
-                    <div class="progress-bar" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                <h4 class="small font-weight-bold">Payout Details <span class="float-right">80%</span></h4>
-                <div class="progress mb-4">
-                    <div class="progress-bar bg-info" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                <h4 class="small font-weight-bold">Account Setup <span class="float-right">Complete!</span></h4>
-                <div class="progress">
-                    <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<script>
+    // ===== Util: Generate palette dinamis (tanpa hardcode) =====
+    // Menggunakan golden-angle untuk sebaran hue merata (stabil/deterministik)
+    function generatePalette(n) {
+        const colors = [];
+        const goldenAngle = 137.508;
+        for (let i = 0; i < n; i++) {
+            const hue = (i * goldenAngle) % 360;
+            // HSL → warna cerah, mudah dibedakan
+            colors.push(`hsl(${hue}, 65%, 55%)`);
+        }
+        return colors;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const canvas = document.getElementById('myPieChart');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+
+            const ticketLabels = JSON.parse('{!! $ticketChart["labels"] !!}');
+            const ticketData = JSON.parse('{!! $ticketChart["data"] !!}').map(x => Number(x));
+            const ticketColors = generatePalette(ticketLabels.length);
+
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ticketLabels,
+                    datasets: [{
+                        data: ticketData,
+                        backgroundColor: ticketColors
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => {
+                                    const total = ticketData.reduce((a, b) => a + b, 0);
+                                    const val = context.parsed || 0;
+                                    const pct = total > 0 ? ((val / total) * 100).toFixed(1) : 0;
+                                    return `${context.label}: ${val} tiket (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // custom legend
+            const legendContainer = document.getElementById('ticketLegend');
+            if (legendContainer) {
+                legendContainer.innerHTML = '';
+                ticketLabels.forEach((label, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'mr-2 d-inline-flex align-items-center';
+                    span.innerHTML = `
+                    <i class="fas fa-circle" style="color:${ticketColors[i]};"></i>
+                    <span class="ml-1">${label}</span>
+                `;
+                    legendContainer.appendChild(span);
+                });
+            }
+        }
+    });
+</script>
 @endsection

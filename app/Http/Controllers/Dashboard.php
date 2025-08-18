@@ -28,16 +28,41 @@ class Dashboard extends Controller
 
     private function DashboardAdmin()
     {
-        $totalUsers = User::count();
-        $totalFilms = Film::count();
+        $totalUsers    = User::count();
+        $totalFilms    = Film::count();
         $totalSessions = Session::count();
-        $totalTickets = Ticket::count();
+        $totalTickets  = Ticket::count();
+
+        $tickets = Film::select('films.id', 'films.title', DB::raw('COUNT(tickets.id) as total_tickets'))
+            ->leftJoin('sessions', 'films.session_id', '=', 'sessions.id')
+            ->leftJoin('tickets', 'sessions.id', '=', 'tickets.session_id')
+            ->groupBy('films.id', 'films.title')
+            ->orderBy('films.title')
+            ->get();
+
+        $ticketChart = [
+            'labels' => $tickets->pluck('title'),
+            'data'   => $tickets->pluck('total_tickets'),
+        ];
+
+        $votes = Film::select('films.id', 'films.title', DB::raw('COUNT(votes.id) as total_votes'))
+            ->leftJoin('votes', 'films.id', '=', 'votes.film_id')
+            ->groupBy('films.id', 'films.title')
+            ->orderBy('films.title')
+            ->get();
+
+        $voteChart = [
+            'labels' => $votes->pluck('title'),
+            'data'   => $votes->pluck('total_votes'),
+        ];
 
         return view('dashboard-admin', [
-            'totalUsers' => $totalUsers,
-            'totalFilms' => $totalFilms,
-            'totalSessions' => $totalSessions,
-            'totalTickets' => $totalTickets
+            'totalUsers'     => $totalUsers,
+            'totalFilms'     => $totalFilms,
+            'totalSessions'  => $totalSessions,
+            'totalTickets'   => $totalTickets,
+            'ticketChart'    => $ticketChart,
+            'voteChart'      => $voteChart,
         ]);
     }
 
