@@ -2,6 +2,11 @@
 <link href="vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css">
 <link rel="stylesheet" href="css/font.css">
 <link href="css/sb-admin-2.min.css" rel="stylesheet">
+<style>
+    .cke_notifications_area {
+        display: none !important;
+    }
+</style>
 
 <script src="vendor/jquery/jquery.min.js"></script>
 <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -13,3 +18,4 @@
 <script src="vendor/chart.js/Chart.min.js"></script>
 <script src="js/demo/chart-area-demo.js"></script>
 <script src="js/demo/chart-pie-demo.js"></script>
+<script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>

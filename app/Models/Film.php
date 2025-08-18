@@ -18,6 +18,7 @@ class Film extends Model
         'title',
         'description',
         'poster_url',
+        'trailer_url',
     ];
 
     protected static function boot()

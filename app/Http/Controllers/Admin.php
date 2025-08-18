@@ -313,8 +313,9 @@ class Admin extends Controller
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
-            'description' => 'required|string|max:255',
+            'description' => 'required|string',
             'poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'trailer_url' => 'required|string',
             'session_id' => 'required|string|exists:sessions,id',
         ]);
 
@@ -332,6 +333,7 @@ class Admin extends Controller
             $film = Film::create([
                 'title' => $request->title,
                 'description' => $request->description,
+                'trailer_url' => $request->trailer_url,
                 'session_id' => $request->session_id,
             ]);
 
@@ -377,15 +379,17 @@ class Admin extends Controller
             $validator = Validator::make($request->all(), [
                 'edit_id' => 'required|string',
                 'edit_title' => 'required|string|max:255',
-                'edit_description' => 'required|string|max:255',
+                'edit_description' => 'required|string',
                 'edit_poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+                'edit_trailer_url' => 'required|string',
                 'edit_session_id' => 'required|string|exists:sessions,id',
             ]);
         } else {
             $validator = Validator::make($request->all(), [
                 'edit_id' => 'required|string',
                 'edit_title' => 'required|string|max:255',
-                'edit_description' => 'required|string|max:255',
+                'edit_description' => 'required|string',
+                'edit_trailer_url' => 'required|string',
                 'edit_session_id' => 'required|string|exists:sessions,id',
             ]);
         }
@@ -430,6 +434,7 @@ class Admin extends Controller
             Film::where('id', $request->edit_id)->update([
                 'title' => $request->edit_title,
                 'description' => $request->edit_description,
+                'trailer_url' => $request->edit_trailer_url,
                 'session_id' => $request->edit_session_id,
             ]);
         } catch (\Throwable $th) {

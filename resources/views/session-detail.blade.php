@@ -243,7 +243,7 @@
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <img src="img/logo.png" style="width: 100px;" alt="">
+                <img src="/img/logo.png" style="width: 100px;" alt="">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
                 <span class="navbar-toggler-icon"></span>
@@ -293,16 +293,10 @@
                                 </div>
                                 <div class="col-md-8 col-lg-9">
                                     <h4 class="mb-2 fw-bold" style="color:var(--griff-blue-600)">{{ $film->title }}</h4>
-                                    <div class="d-flex flex-wrap gap-2 mb-3">
-                                        <span class="meta-pill"><i class="bi bi-clock"></i> 18 menit</span>
-                                        <span class="meta-pill"><i class="bi bi-person-video2"></i> Sutradara A</span>
-                                        <span class="meta-pill"><i class="bi bi-calendar-event"></i> 2025</span>
-                                        <span class="meta-pill"><i class="bi bi-tags"></i> Drama</span>
+                                    <div class="mb-2">
+                                        {!! $film->description !!}
                                     </div>
-                                    <p class="mb-3 text-secondary">
-                                        {{ $film->description }}
-                                    </p>
-                                    <a href="https://youtu.be/trailer1" target="_blank" class="btn btn-outline-primary">
+                                    <a href="{{ $film->trailer_url }}" target="_blank" class="btn btn-outline-primary">
                                         <i class="bi bi-play-circle"></i> Tonton Trailer
                                     </a>
                                 </div>

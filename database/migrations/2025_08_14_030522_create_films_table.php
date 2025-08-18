@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('title')->nullable(false);
             $table->text('description')->nullable(false);
             $table->string('poster_url')->nullable(true);
+            $table->string('trailer_url')->nullable(true);
             $table->integer('id_file_cdn')->nullable(true);
             $table->timestamps();
         });

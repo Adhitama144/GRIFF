@@ -33,11 +33,15 @@
                     </div>
                     <div class="form-group">
                         <label>Description</label>
-                        <input class="form-control" type="text" name="description" required placeholder="Enter Description">
+                        <textarea class="form-control" id="description" name="description" required placeholder="Enter Description" rows="5"></textarea>
                     </div>
                     <div class="form-group">
                         <label>Poster</label>
                         <input class="form-control-file" type="file" name="poster" required accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                    </div>
+                    <div class="form-group">
+                        <label>Trailer URL</label>
+                        <input class="form-control" type="text" name="trailer_url" required placeholder="Enter Trailer URL">
                     </div>
                     <div class="form-group mb-3">
                         <label>Session</label>
@@ -81,11 +85,15 @@
                     </div>
                     <div class="form-group">
                         <label>Description</label>
-                        <input class="form-control" type="text" id="edit_description" name="edit_description" required placeholder="Enter Description">
+                        <textarea class="form-control" id="edit_description" name="edit_description" required placeholder="Enter Description" rows="5"></textarea>
                     </div>
                     <div class="form-group">
                         <label>Poster (Optional)</label>
                         <input class="form-control-file" type="file" name="edit_poster" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                    </div>
+                    <div class="form-group">
+                        <label>Trailer URL</label>
+                        <input class="form-control" type="text" id="edit_trailer_url" name="edit_trailer_url" required placeholder="Enter Trailer URL">
                     </div>
                     <div class="form-group mb-3">
                         <label>Session</label>
@@ -146,6 +154,9 @@
 </div>
 
 <script>
+    CKEDITOR.replace('description');
+    CKEDITOR.replace('edit_description');
+
     let currentPage = 1;
 
     function formatIndo(datetime) {
@@ -180,8 +191,8 @@
                         </div>
                         <div class="card-body d-flex flex-column">
                             <img class="card-img-top mb-3" src="${film.poster_url}" alt="${film.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover;">
-                            <p class="text-truncate-line">${film.description}</p>
-                            <p class="text-muted">${film.session.name}</p>
+                            ${film.description}
+                            <p class="text-primary">${film.session.name}</p>
                             <div class="mt-auto d-flex justify-content-end">
                                 <button class="btn btn-warning btn-sm" data-toggle="modal" data-target="#EditFilmModal" data-id="${film.id}" style="margin-right: 10px"><i class="fa fa-edit"></i></button>
                                 <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#DeleteFilmModal" data-id="${film.id}"><i class="fa fa-trash"></i></button>
@@ -222,7 +233,8 @@
         $.get(`/film/data/${id}`, function(data) {
             $('#edit_id').val(data.id);
             $('#edit_title').val(data.title);
-            $('#edit_description').val(data.description);
+            CKEDITOR.instances.edit_description.setData(data.description);
+            $('#edit_trailer_url').val(data.trailer_url);
             $('#edit_session_id').val(data.session_id);
 
             $('.loading-spinner').hide();
