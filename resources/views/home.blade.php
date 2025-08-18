@@ -237,83 +237,33 @@
             </div>
 
             <div class="row g-4">
-                <!-- Card Sesi 1 -->
+                @foreach ($session as $item)
                 <div class="col-md-6 col-lg-4">
                     <div class="card-session h-100">
-                        <img src="img/sesi1.png" class="w-100" alt="Sesi 1">
+                        <img src="{{ $item->poster_url }}" class="w-100" alt="{{ $item->name }}">
                         <div class="p-3 p-md-4">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h4 class="mb-0 fw-bold">Sesi 1</h4>
-                                <span class="badge badge-date px-3 py-2 text-white">29 Agu 2025</span>
+                                <h4 class="mb-0 fw-bold">{{ $item->name }}</h4>
+                                <span class="badge badge-date px-3 py-2 text-white">{{ $item->date }}</span>
                             </div>
                             <p class="session-meta mt-3">
-                                Location: Cinepolis Tegal <br>
-                                Show Time: 13:00 WIB
+                                Lokasi: {{ $item->location }} <br>
+                                Jam: {{ $item->time }} WIB
 
                             </p>
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="text-end">
-                                    <h5>Cinema: 4</h5>
+                                    <h5>Cinema: {{ $item->room }}</h5>
                                 </span>
                                 <span class="text-end">
-                                    <h5>Total Seat: 150</h5>
+                                    <h5>Total Kursi: {{ $item->qty }}</h5>
                                 </span>
                             </div>
-                            <a href="#" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
+                            <a href="/buy/session/{{ $item->id }}" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card-session h-100">
-                        <img src="img/sesi2.png" class="w-100" alt="Sesi 1">
-                        <div class="p-3 p-md-4">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h4 class="mb-0 fw-bold">Sesi 2</h4>
-                                <span class="badge badge-date px-3 py-2 text-white">29 Agu 2025</span>
-                            </div>
-                            <p class="session-meta mt-3">
-                                Location: Cinepolis Tegal <br>
-                                Show Time: 14:00 WIB
-
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="text-end">
-                                    <h5>Cinema: 4</h5>
-                                </span>
-                                <span class="text-end">
-                                    <h5>Total Seat: 150</h5>
-                                </span>
-                            </div>
-                            <a href="#" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="card-session h-100">
-                        <img src="img/sesi3.png" class="w-100" alt="Sesi 1">
-                        <div class="p-3 p-md-4">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h4 class="mb-0 fw-bold">Sesi 3</h4>
-                                <span class="badge badge-date px-3 py-2 text-white">29 Agu 2025</span>
-                            </div>
-                            <p class="session-meta mt-3">
-                                Location: Cinepolis Tegal <br>
-                                Show Time: 15:00 WIB
-
-                            </p>
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="text-end">
-                                    <h5>Cinema: 4</h5>
-                                </span>
-                                <span class="text-end">
-                                    <h5>Total Seat: 150</h5>
-                                </span>
-                            </div>
-                            <a href="#" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Tambahkan card lain sesuai kebutuhan -->
+                @endforeach
             </div>
         </div>
     </section>

@@ -3,15 +3,11 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Dashboard;
+use App\Http\Controllers\Landing;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-});
-
-Route::get('/home', function () {
-    return view('home');
-});
+Route::get('/', [Landing::class, 'home'])->name('home');
+Route::get('/home', [Landing::class, 'home']);
 
 // only for guest without session
 Route::middleware('guest')->group(function () {

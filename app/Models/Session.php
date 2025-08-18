@@ -22,6 +22,11 @@ class Session extends Model
         'room'
     ];
 
+    protected $casts = [
+        'start_time' => 'datetime',
+        'end_time' => 'datetime',
+    ];
+
     protected static function boot()
     {
         parent::boot();
