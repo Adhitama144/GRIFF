@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [Landing::class, 'home'])->name('home');
 Route::get('/home', [Landing::class, 'home']);
+Route::get('/session-detail/{id}', [Landing::class, 'SessionDetail'])->name('session.detail');
 
 // only for guest without session
 Route::middleware('guest')->group(function () {

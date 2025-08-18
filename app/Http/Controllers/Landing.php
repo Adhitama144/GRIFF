@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Session;
+use Carbon\Carbon;
 
 class Landing extends Controller
 {
@@ -27,5 +28,20 @@ class Landing extends Controller
             });
 
         return view('home', compact('session'));
+    }
+
+    public function SessionDetail($id)
+    {
+        if (!Session::where('id', $id)->exists()) {
+            return redirect()->route('home');
+        }
+
+        $session = Session::find($id)->first();
+        $session->date = Carbon::parse($session->start_time)->format('d M Y');
+        $session->time = Carbon::parse($session->start_time)->format('H:i');
+
+        $films = $session->films()->get();
+
+        return view('session-detail', compact('session', 'films'));
     }
 }

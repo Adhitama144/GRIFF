@@ -258,7 +258,7 @@
                                     <h5>Total Kursi: {{ $item->qty }}</h5>
                                 </span>
                             </div>
-                            <a href="/buy/session/{{ $item->id }}" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
+                            <a href="{{ route('session.detail', ['id' => $item->id]) }}" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
                         </div>
                     </div>
                 </div>
