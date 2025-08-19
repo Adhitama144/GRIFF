@@ -72,7 +72,9 @@ class Dashboard extends Controller
 
     private function DashboardChecker()
     {
-        return view('dashboard');
+        $totalTickets    = Ticket::count();
+        $TicketPresence = Ticket::where('status', 'checked_in')->count();
+        return view('dashboard-checker', compact('totalTickets', 'TicketPresence'));
     }
 
     private function DashboardUser()
