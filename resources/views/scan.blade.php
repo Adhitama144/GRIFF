@@ -12,7 +12,7 @@
     }
 </style>
 
-<div class="d-flex justify-content-center align-items-center flex-column" style="min-height: 80vh;">
+<div class="d-flex align-items-center flex-column" style="min-height: 80vh;">
     <div id="alert-container" class="mt-3 w-100 px-3"></div>
     <video id="preview" class="border rounded shadow"></video>
 </div>
@@ -42,7 +42,16 @@
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
-            scanner.start(cameras[0]);
+            // Cari kamera belakang
+            let backCamera = cameras.find(cam => cam.name.toLowerCase().includes('back'));
+
+            if (backCamera) {
+                // Jika ada kamera belakang, pakai itu
+                scanner.start(backCamera);
+            } else {
+                // Kalau tidak ada, pakai kamera pertama (biasanya depan)
+                scanner.start(cameras[0]);
+            }
         } else {
             console.error('Tidak ada kamera ditemukan.');
         }
