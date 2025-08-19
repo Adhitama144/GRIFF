@@ -56,7 +56,7 @@ class User extends Controller
                 'user_id' => Auth::user()->id,
                 'session_id' => $request->id,
                 'seat' => $seatNumber,
-                'qr_code' => Str::uuid(),
+                'qr_code' => $request->id . '/' . Auth::user()->id,
                 'status' => 'booked',
             ]);
 

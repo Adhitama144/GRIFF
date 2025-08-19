@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth;
+use App\Http\Controllers\Checker;
 use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Landing;
 use App\Http\Controllers\User;
@@ -34,6 +35,13 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::post('/buy-ticket', [User::class, 'BuyTicket'])->name('buy.ticket');
     Route::get('/vote/{id}', [User::class, 'Vote'])->name('vote');
     Route::post('/vote', [User::class, 'VoteFilm'])->name('vote.handle');
+});
+
+// only for session role cheker
+Route::middleware(['auth', 'role:checker'])->group(function () {
+    Route::get('/check-in', [Checker::class, 'CheckIn'])->name('checkin');
+    Route::get('/check-in-scan/{id}', [Checker::class, 'Scan'])->name('checkin.scan');
+    Route::get('/check-in/{session}/{user}', [Checker::class, 'CheckInUpdate'])->name('checkin.update');
 });
 
 // only for session role admin

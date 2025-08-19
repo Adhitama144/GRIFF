@@ -19,7 +19,7 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center mt-3 mb-3" href="{{ route('dashboard') }}">
                 <div class="sidebar-brand-icon">
-                    <img class="img-fluid w-lg" src="img/logo.png" alt="griff-logo">
+                    <img class="img-fluid w-lg" src="/img/logo.png" alt="griff-logo">
                 </div>
             </a>
             <!-- Nav Item - Dashboard -->
@@ -51,14 +51,9 @@
                 Task
             </div>
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('session') }}">
+                <a class="nav-link" href="{{ route('checkin') }}">
                     <i class="fas fa-fw fa-map-marker-alt"></i>
                     <span>Check In</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="">
-                    <i class="fas fa-fw fa-sign-out-alt"></i>
-                    <span>Check Out</span></a>
             </li>
             @endif
             @if (Auth::user()->role == 'admin')
@@ -109,7 +104,7 @@
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 medium">{{ Auth::user()->name }}</span>
                                 <img class="img-profile rounded-circle"
-                                    src="img/undraw_profile.svg">
+                                    src="/img/undraw_profile.svg">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
