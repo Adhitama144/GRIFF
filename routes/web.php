@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Landing;
+use App\Http\Controllers\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [Landing::class, 'home'])->name('home');
@@ -25,6 +26,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/update-profile', [Dashboard::class, 'profile_update'])->name('profile.update');
     Route::post('/change-password', [Dashboard::class, 'change_password'])->name('change.password');
     Route::get('/logout', [Auth::class, 'logout'])->name('logout');
+});
+
+// only for session role user
+Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('/ticket', [User::class, 'Ticket'])->name('ticket');
+    Route::post('/buy-ticket', [User::class, 'BuyTicket'])->name('buy.ticket');
+    Route::get('/vote/{id}', [User::class, 'Vote'])->name('vote');
+    Route::post('/vote', [User::class, 'VoteFilm'])->name('vote.handle');
 });
 
 // only for session role admin

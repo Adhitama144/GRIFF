@@ -3,8 +3,66 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Ticket;
+use App\Models\Session;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class User extends Controller
 {
-    //
+    public function Ticket()
+    {
+        $tickets = Ticket::with('session')->where('user_id', Auth::user()->id)->get();
+        return view('ticket', compact('tickets'));
+    }
+
+    public function BuyTicket(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'id' => 'required|string|exists:sessions,id',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            $jumlahKursi = Session::find($request->id)->qty;
+            $jumlahTiketTerjual = Ticket::where('session_id', $request->id)->count();
+
+            // if all seats are sold
+            if ($jumlahTiketTerjual >= $jumlahKursi) {
+                return back()->with('error', 'Maaf, semua kursi untuk sesi ini sudah penuh.');
+            }
+
+            // if user already bought a ticket
+            $alreadyBooked = Ticket::where('session_id', $request->id)
+                ->where('user_id', Auth::user()->id)
+                ->first();
+
+            if ($alreadyBooked) {
+                return back()->with('error', 'Anda sudah membeli tiket untuk sesi ini.');
+            }
+
+            $seatNumber = $jumlahTiketTerjual + 1;
+
+            Ticket::create([
+                'user_id' => Auth::user()->id,
+                'session_id' => $request->id,
+                'seat' => $seatNumber,
+                'qr_code' => Str::uuid(),
+                'status' => 'booked',
+            ]);
+
+            return redirect()->route('ticket')->with('success', 'Berhasil membeli tiket');
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Gagal membeli tiket');
+        }
+    }
 }

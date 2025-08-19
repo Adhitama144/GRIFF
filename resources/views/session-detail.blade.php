@@ -238,6 +238,51 @@
 </head>
 
 <body>
+    @if (session('error'))
+    <div class="modal fade show" id="ErrorBuyTicketModal" tabindex="-1" role="dialog" aria-labelledby="ErrorBuyTicketModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="d-flex align-items-center justify-content-between modal-header">
+                    <h5 class="modal-title text-danger" id="ErrorBuyTicketModal">Gagal Pesan Tiket</h5>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>{{ session('error') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var myModal = new bootstrap.Modal(document.getElementById('ErrorBuyTicketModal'));
+            myModal.show();
+        });
+    </script>
+    @endif
+
+    <div class="modal fade" id="BuyTicketModal" tabindex="-1" role="dialog" aria-labelledby="BuyTicketModal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="d-flex align-items-center justify-content-between modal-header">
+                    <h5 class="modal-title" id="BuyTicketModal">Pesan Tiket</h5>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Apakah kamu yakin ingin membeli tiket ini?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    <form action="{{ route('buy.ticket') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="id" id="id" value="{{ $session->id }}">
+                        <button class="btn btn-primary text-white" type="submit">Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
@@ -333,9 +378,15 @@
                                         Voting dibuka setelah check-in di gate.</div>
                                 </div>
 
-                                <button type="button" class="btn btn-accent text-white w-100">
+                                @if($ready)
+                                <button type="button" class="btn btn-accent text-white w-100" data-bs-toggle="modal" data-bs-target="#BuyTicketModal">
                                     Pesan Tiket
                                 </button>
+                                @else
+                                <button type="button" class="btn btn-secondary text-white w-100" disabled>
+                                    Tiket Habis
+                                </button>
+                                @endif
                             </form>
 
                             <div class="d-grid gap-2 mt-2">

@@ -36,7 +36,7 @@
                 Activity
             </div>
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('session') }}">
+                <a class="nav-link" href="{{ route('ticket') }}">
                     <i class="fas fa-fw fa-ticket-alt"></i>
                     <span>Ticket</span></a>
             </li>

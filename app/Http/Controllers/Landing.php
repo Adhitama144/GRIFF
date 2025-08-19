@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Session;
+use App\Models\Ticket;
 use Carbon\Carbon;
 
 class Landing extends Controller
@@ -42,6 +42,14 @@ class Landing extends Controller
 
         $films = $session->films()->get();
 
-        return view('session-detail', compact('session', 'films'));
+        $jumlahKursi = Session::find($id)->qty;
+        $jumlahTiketTerjual = Ticket::where('session_id', $id)->count();
+
+        $ready = true;
+        if ($jumlahTiketTerjual >= $jumlahKursi) {
+            $ready = false;
+        }
+
+        return view('session-detail', compact('session', 'films', 'ready'));
     }
 }
