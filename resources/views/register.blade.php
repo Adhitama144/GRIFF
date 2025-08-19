@@ -7,7 +7,9 @@
     <div class="card o-hidden border-0 shadow-lg my-5 w-100">
         <div class="card-body p-0">
             <div class="row">
-                <div class="col-lg-5 d-none d-lg-block bg-register-image"></div>
+                <div class="col-lg-5 d-none d-lg-block bg-register-image">
+                    <img class="img-fluid h-100" src="/img/register.png" alt="register">
+                </div>
                 <div class="col-lg-7">
                     <div class="p-5">
                         <div class="text-center">
