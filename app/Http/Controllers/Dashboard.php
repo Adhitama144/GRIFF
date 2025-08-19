@@ -28,10 +28,12 @@ class Dashboard extends Controller
 
     private function DashboardAdmin()
     {
-        $totalUsers    = User::count();
-        $totalFilms    = Film::count();
-        $totalSessions = Session::count();
-        $totalTickets  = Ticket::count();
+        $totalUsers      = User::count();
+        $totalFilms      = Film::count();
+        $totalSessions   = Session::count();
+        $totalTickets    = Ticket::count();
+        $TicketPresence = Ticket::where('status', 'checked_in')->count();
+        $TotalVotes      = Vote::count();
 
         $tickets = Film::select('films.id', 'films.title', DB::raw('COUNT(tickets.id) as total_tickets'))
             ->leftJoin('sessions', 'films.session_id', '=', 'sessions.id')
@@ -61,6 +63,8 @@ class Dashboard extends Controller
             'totalFilms'     => $totalFilms,
             'totalSessions'  => $totalSessions,
             'totalTickets'   => $totalTickets,
+            'TicketPresence' => $TicketPresence,
+            'TotalVotes'     => $TotalVotes,
             'ticketChart'    => $ticketChart,
             'voteChart'      => $voteChart,
         ]);
