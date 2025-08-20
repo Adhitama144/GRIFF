@@ -31,6 +31,7 @@ class Admin extends Controller
             'start_time',
             'end_time',
             'poster_url',
+            'status',
         ])->orderBy('created_at', 'desc');
 
         return DataTables::of($query)
@@ -170,6 +171,7 @@ class Admin extends Controller
                 'edit_start_time' => 'required|date_format:H:i',
                 'edit_end_date' => 'required|date',
                 'edit_end_time' => 'required|date_format:H:i',
+                'edit_status' => 'required|string',
                 'edit_poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
             ]);
         } else {
@@ -183,6 +185,7 @@ class Admin extends Controller
                 'edit_start_time' => 'required|date_format:H:i',
                 'edit_end_date' => 'required|date',
                 'edit_end_time' => 'required|date_format:H:i',
+                'edit_status' => 'required|string',
             ]);
         }
 
@@ -241,7 +244,8 @@ class Admin extends Controller
                 'room' => $request->edit_room,
                 'qty' => $request->edit_quantity,
                 'start_time' => $start_time,
-                'end_time' => $end_time
+                'end_time' => $end_time,
+                'status' => $request->edit_status
             ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update session');
@@ -266,6 +270,9 @@ class Admin extends Controller
         }
 
         try {
+            $CDN_SOURCE = env('CDN_SOURCE');
+            $refference_id = $request->delete_id;
+            Http::delete('https://cdn.spasimovingimage.com/api/v1/file-url/' . $CDN_SOURCE . '/' . $refference_id . '/image');
             Session::where('id', $request->delete_id)->delete();
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to delete session');
@@ -460,6 +467,9 @@ class Admin extends Controller
         }
 
         try {
+            $CDN_SOURCE = env('CDN_SOURCE');
+            $refference_id = $request->delete_id;
+            Http::delete('https://cdn.spasimovingimage.com/api/v1/file-url/' . $CDN_SOURCE . '/' . $refference_id . '/image');
             Film::where('id', $request->delete_id)->delete();
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to delete film');

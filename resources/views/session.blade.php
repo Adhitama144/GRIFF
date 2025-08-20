@@ -140,6 +140,13 @@
                             <input class="form-control" type="time" name="edit_end_time" id="edit_end_time">
                         </div>
                     </div>
+                    <div class="form-group mb-3">
+                        <label>Status</label>
+                        <select class="form-control" name="edit_status" id="edit_status" required>
+                            <option value="active">Active</option>
+                            <option value="non_active">Non Active</option>
+                        </select>
+                    </div>
                     <div class="form-group">
                         <label>Poster (Optional)</label>
                         <input class="form-control-file" type="file" name="edit_poster" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
@@ -197,6 +204,7 @@
                         <th>QUANTITY</th>
                         <th>START TIME</th>
                         <th>END TIME</th>
+                        <th>STATUS</th>
                         <th>ACTION</th>
                     </tr>
                 </thead>
@@ -242,6 +250,10 @@
                 {
                     data: 'end_time',
                     name: 'end_time'
+                },
+                {
+                    data: 'status',
+                    name: 'status'
                 },
                 {
                     data: 'action',
@@ -290,11 +302,11 @@
             $('#edit_location').val(data.location);
             $('#edit_room').val(data.room);
             $('#edit_quantity').val(data.qty);
-            $('#edit_start_date').val(data.start_time.split(' ')[0]);
-            $('#edit_start_time').val(data.start_time.split(' ')[1].substring(0, 5));
-            $('#edit_end_date').val(data.end_time.split(' ')[0]);
-            $('#edit_end_time').val(data.end_time.split(' ')[1].substring(0, 5));
-
+            $('#edit_start_date').val(data.start_time.split('T')[0]);
+            $('#edit_start_time').val(data.start_time.split('T')[1].substring(0, 5));
+            $('#edit_end_date').val(data.end_time.split('T')[0]);
+            $('#edit_end_time').val(data.end_time.split('T')[1].substring(0, 5));
+            $('#edit_status').val(data.status);
             $('#EditSessionModal .loading-spinner').hide();
             $('#EditSessionModal form').fadeIn();
         });
