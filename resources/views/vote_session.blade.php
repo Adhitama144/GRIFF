@@ -3,8 +3,8 @@
 @section('title', 'Check In')
 
 @section('content')
-@foreach ($sessions as $session)
 <div class="row">
+    @foreach ($sessions as $session)
     <div class="col-xl-4 col-md-8 mb-4">
         <div class="card border-left-primary shadow h-100 py-2">
             <div class="card-body">
@@ -22,6 +22,6 @@
             </div>
         </div>
     </div>
+    @endforeach
 </div>
-@endforeach
 @endsection

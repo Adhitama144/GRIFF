@@ -26,6 +26,15 @@
     scanner.addListener('scan', function(content) {
         let id = content.trim();
 
+        split = id.split('/');
+
+        let session = '{{ $session->id }}';
+
+        if (split[0] != session) {
+            showAlert('danger', 'Tiket tidak valid!');
+            return;
+        }
+
         fetch(`/check-in/${id}`)
             .then(response => {
                 if (!response.ok) {
