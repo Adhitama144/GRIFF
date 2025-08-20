@@ -373,7 +373,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label">Jumlah Tiket</label>
-                                    <input type="number" class="form-control" value="1" min="1" max="1">
+                                    <input type="number" class="form-control" value="1" min="1" max="1" readonly="true">
                                     <div class="form-text">Maksimal 1 tiket per akun. <br>
                                         Voting dibuka setelah check-in di gate.</div>
                                 </div>
