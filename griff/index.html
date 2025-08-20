@@ -171,6 +171,45 @@
                 margin: 20px 10px;
             }
         }
+
+        /* Bar latar pink */
+        .griff-ticker {
+            background: var(--griff-blue-600);
+            color: #fff;
+            font-weight: 700;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 0, 0, .06);
+        }
+
+        /* Viewport & animasi marquee */
+        .ticker-viewport {
+            max-width: 100%;
+            white-space: nowrap;
+        }
+
+        .ticker-marquee {
+            padding: .6rem 1rem;
+            min-width: 200%;
+            /* mulai dari kanan, geser ke kiri */
+            animation: griffTicker 28s linear infinite;
+        }
+
+        .griff-ticker:hover .ticker-marquee {
+            animation-play-state: paused;
+            /* pause saat hover */
+        }
+
+        @keyframes griffTicker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+
+            /* karena konten diduplikasi */
+        }
     </style>
 </head>
 
@@ -197,11 +236,29 @@
             </div>
         </div>
     </nav>
-
+    <!-- RUNNING TEXT / INFO BAR -->
+    <div class="griff-ticker" aria-label="Pengumuman GRIFF">
+        <div class="ticker-viewport">
+            <div class="ticker-marquee d-flex align-items-center">
+                <i class="bi bi-megaphone-fill me-2"></i>
+                <span>
+                    Open Call GRIFF 2025 &ensp; | &ensp; Pendaftaran 29 Juli s/d 25 Agustus 2025 &ensp; | &ensp; Total
+                    Hadiah 23 Juta &ensp; | &ensp; Narahubung: Didi 0898-448-4000 &ensp; | &ensp; Formulir:
+                    bit.ly/formpendaftaranGRIFF2025
+                </span>
+                <!-- duplikasi teks supaya pergerakan terasa kontinu -->
+                <span class="ms-5">
+                    Open Call GRIFF 2025 &ensp;| &ensp; Pendaftaran 29 Juli s/d 25 Agustus 2025 &ensp; | &ensp; Total
+                    Hadiah 23 Juta &ensp; | &ensp; Narahubung: Didi 0898-448-4000 &ensp; | &ensp; Formulir:
+                    bit.ly/formpendaftaranGRIFF2025
+                </span>
+            </div>
+        </div>
+    </div>
     <!-- SECTION 1: Hero 2 kolom -->
     <section class="hero">
         <div class="container">
-            <div class="row align-items-center g-4 mt-md-3 mb-md-5">
+            <div class="row align-items-center g-4 mt-md-2 mb-md-3">
                 <!-- Kiri: Judul + Tagline + CTA -->
                 <div class="col-lg-5 order-2 order-lg-1">
                     <h1 class="display-3 mb-3">
