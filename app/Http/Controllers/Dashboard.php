@@ -79,7 +79,8 @@ class Dashboard extends Controller
 
     private function DashboardUser()
     {
-        return view('dashboard');
+        $mytotaltickets = Ticket::where('user_id', Auth::user()->id)->count();
+        return view('dashboard-user', compact('mytotaltickets'));
     }
 
     public function profile()
