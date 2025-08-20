@@ -96,7 +96,7 @@ class User extends Controller
 
         $user_id = Auth::user()->id;
 
-        $ticket = Ticket::where('session_id', $id)->where('user_id', $user_id)->first();
+        $ticket = Ticket::where('session_id', $id)->where('user_id', $user_id)->where('status', 'checked_in')->first();
 
         if (!$ticket) {
             return redirect()->route('dashboard');
