@@ -21,6 +21,7 @@ return new class extends Migration
             $table->integer('qty')->nullable(false);
             $table->string('poster_url')->nullable(true);
             $table->integer('id_file_cdn')->nullable(true);
+            $table->enum('status', ['active', 'non_active'])->deefault('active')->nullable(false);
             $table->timestamps();
         });
     }

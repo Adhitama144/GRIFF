@@ -25,7 +25,7 @@ return new class extends Migration
                 ->onDelete('cascade');
             $table->string('seat')->nullable(false);
             $table->string('qr_code')->nullable(false);
-            $table->enum('status', ['booked', 'checked_in'])->nullable(false);
+            $table->enum('status', ['booked', 'checked_in'])->default('booked')->nullable(false);
 
             $table->timestamps();
         });
