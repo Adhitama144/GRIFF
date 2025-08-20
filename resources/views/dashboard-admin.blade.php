@@ -134,8 +134,8 @@
                 @endphp
 
                 @if($sumTickets > 0)
-                <div class="chart-pie pt-4 pb-2">
-                    <canvas id="myPieChart" class="chartjs-render-monitor"></canvas>
+                <div class="chart-pie pb-2">
+                    <canvas id="myPieChart" width="1020" height="648" style="display: block; width: 340px; height: 216px;" class="chartjs-render-monitor"></canvas>
                 </div>
                 <div id="ticketLegend" class="mt-4 text-center small"></div>
                 @else
@@ -216,48 +216,34 @@
             const ticketColors = generatePalette(ticketLabels.length);
 
             new Chart(ctx, {
-                type: 'pie',
+                type: 'doughnut',
                 data: {
                     labels: ticketLabels,
                     datasets: [{
                         data: ticketData,
-                        backgroundColor: ticketColors
+                        backgroundColor: ticketColors,
+                        hoverBackgroundColor: ticketColors,
+                        hoverBorderColor: "rgba(234, 236, 244, 1)",
                     }]
                 },
                 options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: (context) => {
-                                    const total = ticketData.reduce((a, b) => a + b, 0);
-                                    const val = context.parsed || 0;
-                                    const pct = total > 0 ? ((val / total) * 100).toFixed(1) : 0;
-                                    return `${context.label}: ${val} tiket (${pct}%)`;
-                                }
-                            }
-                        }
-                    }
-                }
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyFontColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+                    },
+                    legend: {
+                        display: true
+                    },
+                    cutoutPercentage: 80,
+                },
             });
-
-            // custom legend
-            const legendContainer = document.getElementById('ticketLegend');
-            if (legendContainer) {
-                legendContainer.innerHTML = '';
-                ticketLabels.forEach((label, i) => {
-                    const span = document.createElement('span');
-                    span.className = 'mr-2 d-inline-flex align-items-center';
-                    span.innerHTML = `
-                    <i class="fas fa-circle" style="color:${ticketColors[i]};"></i>
-                    <span class="ml-1">${label}</span>
-                `;
-                    legendContainer.appendChild(span);
-                });
-            }
         }
     });
 </script>
