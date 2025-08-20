@@ -33,6 +33,10 @@ class Auth extends Controller
 
         if ($user && Hash::check($request->password, $user->password)) {
             Session::login($user);
+
+            if ($user->role === 'user') {
+                return redirect('/#jadwal');
+            }
             return redirect()->route('dashboard');
         }
 
@@ -85,6 +89,10 @@ class Auth extends Controller
         }
 
         Session::login($user);
+
+        if ($user->role === 'user') {
+            return redirect('/#jadwal');
+        }
 
         return redirect()->route('dashboard');
     }
