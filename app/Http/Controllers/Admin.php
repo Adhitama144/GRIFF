@@ -627,7 +627,7 @@ class Admin extends Controller
     public function vote_qr($id)
     {
         $session = Session::where('id', $id)->first();
-        $qr = QrCode::size(500)->generate($session->id);
+        $qr = QrCode::size(500)->margin(2)->generate($session->id);
 
         return response($qr)
             ->header('Content-Type', 'image/svg+xml')
