@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Ticket;
 use App\Models\Session;
 use App\Models\Film;
+use App\Models\Vote;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 
@@ -89,7 +90,57 @@ class User extends Controller
 
     public function VoteFilm($id)
     {
+        if (!Session::where('id', $id)->exists()) {
+            return redirect()->route('dashboard');
+        }
+
         $films = Film::where('session_id', $id)->get();
-        return view('vote-film', compact('films'));
+        return view('vote-film', compact('films', 'id'));
+    }
+
+    public function VoteFilmHandle(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'session_id' => 'required|string|exists:sessions,id',
+                'film_id'    => 'required|string|exists:films,id',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return back()
+                ->with('error', $validator->errors()->first())
+                ->withInput();
+        }
+
+        try {
+            $alreadyVoted = Vote::whereHas('ticket', function ($q) use ($request) {
+                $q->where('session_id', $request->session_id)
+                    ->where('user_id', Auth::id());
+            })->first();
+
+            if ($alreadyVoted) {
+                return back()->with('error', 'Anda sudah voting untuk sesi ini');
+            }
+
+            $ticket = Ticket::where('session_id', $request->session_id)
+                ->where('user_id', Auth::user()->id)->first();
+
+            if (!$ticket) {
+                return back()->with('error', 'Anda tidak punya tiket untuk sesi ini');
+            }
+
+            Vote::create([
+                'ticket_id' => $ticket->id,
+                'session_id' => $request->session_id,
+                'film_id'   => $request->film_id,
+            ]);
+        } catch (\Throwable $th) {
+            dd($th);
+            return back()->with('error', 'Gagal voting');
+        }
+
+        return back()->with('success', 'Berhasil voting');
     }
 }
