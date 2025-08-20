@@ -79,6 +79,11 @@
                     <i class="fas fa-fw fa-users"></i>
                     <span>User Checker</span></a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('vote_session') }}">
+                    <i class="fas fa-fw fa-vote-yea"></i>
+                    <span>Vote Session</span></a>
+            </li>
             @endif
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">

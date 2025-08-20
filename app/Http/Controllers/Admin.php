@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Http;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class Admin extends Controller
 {
@@ -615,5 +616,21 @@ class Admin extends Controller
         }
 
         return back()->with('success', 'User deleted successfully');
+    }
+
+    public function vote_session()
+    {
+        $sessions = Session::select(['id', 'name', 'status'])->orderBy('created_at', 'desc')->get();
+        return view('vote_session', ['sessions' => $sessions]);
+    }
+
+    public function vote_qr($id)
+    {
+        $session = Session::where('id', $id)->first();
+        $qr = QrCode::size(500)->generate($session->id);
+
+        return response($qr)
+            ->header('Content-Type', 'image/svg+xml')
+            ->header('Content-Disposition', 'attachment; filename="' . $session->id . '.svg"');
     }
 }

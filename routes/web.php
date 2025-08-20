@@ -66,4 +66,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/film-create', [Admin::class, 'film_create'])->name('film.create');
     Route::post('/film-update', [Admin::class, 'film_update'])->name('film.update');
     Route::post('/film-delete', [Admin::class, 'film_delete'])->name('film.delete');
+
+    Route::get('/vote-session', [Admin::class, 'vote_session'])->name('vote_session');
+    Route::get('/vote-qr/{id}', [Admin::class, 'vote_qr'])->name('vote_qr');
 });
