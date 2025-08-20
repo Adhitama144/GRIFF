@@ -90,7 +90,15 @@ class User extends Controller
 
     public function VoteFilm($id)
     {
-        if (!Session::where('id', $id)->exists()) {
+        if (!Session::where('id', $id)->where('status', 'active')->exists()) {
+            return redirect()->route('dashboard');
+        }
+
+        $user_id = Auth::user()->id;
+
+        $ticket = Ticket::where('session_id', $id)->where('user_id', $user_id)->first();
+
+        if (!$ticket) {
             return redirect()->route('dashboard');
         }
 
@@ -129,6 +137,10 @@ class User extends Controller
 
             if (!$ticket) {
                 return back()->with('error', 'Anda tidak punya tiket untuk sesi ini');
+            }
+
+            if ($ticket->status != 'checked_in') {
+                return back()->with('error', 'Anda belum check-in untuk sesi ini');
             }
 
             Vote::create([
