@@ -33,10 +33,26 @@ class User extends Controller
         }
 
         try {
-            $jumlahKursi = Session::find($request->id)->qty;
-            $jumlahTiketTerjual = Ticket::where('session_id', $request->id)->count();
+            // if user already have active session
+            $activeSession = Ticket::with('session')
+                ->where('user_id', Auth::id())
+                ->whereHas('session', function ($q) {
+                    $q->where('status', 'active');
+                })
+                ->first();
+
+            if ($activeSession) {
+                return back()->with('error', 'Anda masih memiliki tiket aktif.');
+            }
+
+            // if session is non active
+            if (Session::find($request->id)->status != 'active') {
+                return back()->with('error', 'Maaf, sesi ini sudah tutup.');
+            }
 
             // if all seats are sold
+            $jumlahKursi = Session::find($request->id)->qty;
+            $jumlahTiketTerjual = Ticket::where('session_id', $request->id)->count();
             if ($jumlahTiketTerjual >= $jumlahKursi) {
                 return back()->with('error', 'Maaf, semua kursi untuk sesi ini sudah penuh.');
             }

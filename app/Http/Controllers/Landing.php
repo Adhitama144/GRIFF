@@ -50,6 +50,10 @@ class Landing extends Controller
             $ready = false;
         }
 
+        if ($session->status != 'active') {
+            $ready = false;
+        }
+
         return view('session-detail', compact('session', 'films', 'ready'));
     }
 }
