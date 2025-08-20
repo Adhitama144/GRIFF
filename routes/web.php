@@ -8,6 +8,10 @@ use App\Http\Controllers\Landing;
 use App\Http\Controllers\User;
 use Illuminate\Support\Facades\Route;
 
+Route::fallback(function () {
+    return redirect()->route('home');
+});
+
 Route::get('/', [Landing::class, 'home'])->name('home');
 Route::get('/home', [Landing::class, 'home']);
 Route::get('/session-detail/{id}', [Landing::class, 'SessionDetail'])->name('session.detail');
