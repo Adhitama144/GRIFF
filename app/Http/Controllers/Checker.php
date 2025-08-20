@@ -15,7 +15,7 @@ class Checker extends Controller
 
     public function Scan($id)
     {
-        $session = Session::find($id);
+        $session = Session::where('id', $id)->first();
         if (!$session) {
             return redirect()->route('checkin');
         }

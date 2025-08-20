@@ -355,7 +355,7 @@
                 <div class="col-lg-4">
                     <aside class="sticky-lg-top sticky-cta">
                         <div class="cta-card p-4">
-                            <h5 class="fw-bold mb-2" style="color:var(--griff-blue-600)">Pesan Tiket Sesi 1</h5>
+                            <h5 class="fw-bold mb-2" style="color:var(--griff-blue-600)">Pesan Tiket {{ $session->name }}</h5>
                             <p class="mb-3 text-secondary">
                                 GRIFF - {{ $session->name }}: Pemutaran & Voting <br>
                                 Lokasi: {{ $session->location }} <br>

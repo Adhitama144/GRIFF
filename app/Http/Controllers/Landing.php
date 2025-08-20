@@ -36,13 +36,13 @@ class Landing extends Controller
             return redirect()->route('home');
         }
 
-        $session = Session::find($id)->first();
+        $session = Session::where('id', $id)->first();
         $session->date = Carbon::parse($session->start_time)->format('d M Y');
         $session->time = Carbon::parse($session->start_time)->format('H:i');
 
         $films = $session->films()->get();
 
-        $jumlahKursi = Session::find($id)->qty;
+        $jumlahKursi = Session::where('id', $id)->first()->qty;
         $jumlahTiketTerjual = Ticket::where('session_id', $id)->count();
 
         $ready = true;

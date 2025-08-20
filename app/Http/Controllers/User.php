@@ -5,9 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Ticket;
 use App\Models\Session;
+use App\Models\Film;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 
 class User extends Controller
 {
@@ -46,12 +46,12 @@ class User extends Controller
             }
 
             // if session is non active
-            if (Session::find($request->id)->status != 'active') {
+            if (Session::where('id', $request->id)->first()->status != 'active') {
                 return back()->with('error', 'Maaf, sesi ini sudah tutup.');
             }
 
             // if all seats are sold
-            $jumlahKursi = Session::find($request->id)->qty;
+            $jumlahKursi = Session::where('id', $request->id)->first()->qty;
             $jumlahTiketTerjual = Ticket::where('session_id', $request->id)->count();
             if ($jumlahTiketTerjual >= $jumlahKursi) {
                 return back()->with('error', 'Maaf, semua kursi untuk sesi ini sudah penuh.');
@@ -80,5 +80,16 @@ class User extends Controller
         } catch (\Throwable $th) {
             return back()->with('error', 'Gagal membeli tiket');
         }
+    }
+
+    public function Vote()
+    {
+        return view('vote');
+    }
+
+    public function VoteFilm($id)
+    {
+        $films = Film::where('session_id', $id)->get();
+        return view('vote-film', compact('films'));
     }
 }

@@ -44,7 +44,7 @@
                     <span>Ticket</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="">
+                <a class="nav-link" href="{{ route('vote') }}">
                     <i class="fas fa-fw fa-vote-yea"></i>
                     <span>Vote</span></a>
             </li>
