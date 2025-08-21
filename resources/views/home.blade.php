@@ -210,6 +210,99 @@
 
             /* karena konten diduplikasi */
         }
+
+        /*--------------------------------------------------------------
+# Sponsor Slider Section
+--------------------------------------------------------------*/
+
+        /* Variabel untuk kustomisasi yang mudah */
+        :root {
+            /* Pengaturan untuk Mobile (Default) */
+            --logo-height-mobile: 40px;
+            --logo-margin-mobile: 1.25rem;
+            /* setara mx-4 di Bootstrap */
+            --logo-avg-width-mobile: 100px;
+            /* Perkiraan lebar rata-rata logo di mobile */
+
+            /* Pengaturan untuk Desktop */
+            --logo-height-desktop: 60px;
+            --logo-margin-desktop: 2.5rem;
+            /* setara mx-5 di Bootstrap */
+            --logo-avg-width-desktop: 150px;
+            /* Perkiraan lebar rata-rata logo di desktop */
+
+            /* Durasi animasi */
+            --animation-duration: 35s;
+        }
+
+        /* Kontainer utama slider */
+        .sponsor-slider {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Animasi scroll tidak berubah */
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Track yang bergerak */
+        .sponsor-track {
+            /* Total gambar (asli + duplikat), misal 6 asli + 6 duplikat = 12 */
+            /* GANTI ANGKA 12 JIKA JUMLAH LOGO ANDA BERBEDA */
+            --total-logos: 12;
+
+            /* Kalkulasi lebar track untuk mobile */
+            width: calc((var(--logo-avg-width-mobile) + (var(--logo-margin-mobile) * 2)) * var(--total-logos));
+
+            animation: scroll var(--animation-duration) linear infinite;
+        }
+
+        .sponsor-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Setiap item di dalam slider */
+        .slide-item {
+            /* Mengatur jarak antar logo menggunakan padding */
+            padding: 0 var(--logo-margin-mobile);
+            flex-shrink: 0;
+            /* Mencegah item menyusut */
+        }
+
+        .slide-item img {
+            height: var(--logo-height-mobile);
+            width: auto;
+            transition: all 0.3s ease;
+        }
+
+        .slide-item img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Penyesuaian untuk layar lebih besar (Desktop) */
+        /* Bootstrap breakpoint untuk medium (md) adalah 768px */
+        @media (min-width: 768px) {
+            .sponsor-track {
+                /* Kalkulasi ulang lebar track untuk desktop */
+                width: calc((var(--logo-avg-width-desktop) + (var(--logo-margin-desktop) * 2)) * var(--total-logos));
+            }
+
+            .slide-item {
+                padding: 0 var(--logo-margin-desktop);
+            }
+
+            .slide-item img {
+                height: var(--logo-height-desktop);
+            }
+        }
     </style>
 </head>
 
@@ -287,8 +380,55 @@
         </div>
     </section>
 
+    <div class="sponsor-slider py-4 bg-light">
+        <div class="sponsor-track d-flex align-items-center">
+            <div class="slide-item">
+                <img src="img/sponsor/diskominfo.png" alt="Diskominfo Kota Tegal">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/kota-tegal.png" alt="Kota Tegal">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/bea-cukai.png" alt="Bea Cukai">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/80.png" alt="80Th Merdeka">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/sinema-pantura.png" alt="Sinema Pantura">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/yuhlez.png" alt="Yuhlez Software House">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/spasi.png" alt="Spasi Creative Space">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/diskominfo.png" alt="Diskominfo Kota Tegal">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/kota-tegal.png" alt="Kota Tegal">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/bea-cukai.png" alt="Bea Cukai">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/80.png" alt="80Th Merdeka">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/sinema-pantura.png" alt="Sinema Pantura">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/yuhlez.png" alt="Yuhlez Software House">
+            </div>
+            <div class="slide-item">
+                <img src="img/sponsor/spasi.png" alt="Spasi Creative Space">
+            </div>
+        </div>
+    </div>
+
     <!-- SECTION 2: Jadwal Sesi -->
-    <section id="jadwal" class="py-5">
+    <section id="jadwal" class="py-4">
         <div class="container">
             <div class="d-flex align-items-end justify-content-between mb-4">
                 <h2 class="section-title mb-0">Jadwal Sesi Pemutaran Film</h2>
