@@ -9,6 +9,7 @@ use App\Models\Film;
 use App\Models\Vote;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class User extends Controller
 {
@@ -16,6 +17,29 @@ class User extends Controller
     {
         $tickets = Ticket::with('session')->where('user_id', Auth::user()->id)->get();
         return view('ticket', compact('tickets'));
+    }
+
+    public function TicketDetail($id)
+    {
+        $ticket = Ticket::with('session')->where('id', $id)->first();
+
+        $totalfilm = Film::where('session_id', $ticket->session_id)->count();
+
+        return response()->json([
+            'ticket'    => $ticket,
+            'totalfilm' => $totalfilm,
+        ]);
+    }
+
+    public function TicketQR($id)
+    {
+        $ticket = Ticket::where('id', $id)->where('user_id', Auth::user()->id)->first();
+
+        $qr = QrCode::size(500)->margin(2)->generate($ticket->id);
+
+        return response($qr)
+            ->header('Content-Type', 'image/svg+xml')
+            ->header('Content-Disposition', 'attachment; filename="' . $ticket->id . '.svg"');
     }
 
     public function BuyTicket(Request $request)

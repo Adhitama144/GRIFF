@@ -36,6 +36,8 @@ Route::middleware('auth')->group(function () {
 // only for session role user
 Route::middleware(['auth', 'role:user'])->group(function () {
     Route::get('/ticket', [User::class, 'Ticket'])->name('ticket');
+    Route::get('/ticket/{id}', [User::class, 'TicketDetail'])->name('ticket.detail');
+    Route::get('/ticket-qr/{id}', [User::class, 'TicketQR'])->name('ticket.qr');
     Route::post('/buy-ticket', [User::class, 'BuyTicket'])->name('buy.ticket');
     Route::get('/vote', [User::class, 'Vote'])->name('vote');
     Route::get('/vote/{id}', [User::class, 'VoteFilm'])->name('vote.film');
