@@ -29,8 +29,9 @@
                 data-id="{{ $film->id }}"
                 style="cursor: pointer;">
                 <img class="card-img-top poster-img"
-                    src="{{ $film->poster_url ?? 'https://via.placeholder.com/500x750?text=Poster+Film' }}"
-                    alt="Poster {{ $film->title }}">
+                    src="{{ $film->poster_url }}"
+                    alt="Poster {{ $film->title }}"
+                    loading="lazy">
                 <div class="card-body text-center">
                     <h5 class="card-title mb-1">{{ $film->title }}</h5>
                 </div>

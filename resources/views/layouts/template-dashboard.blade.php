@@ -22,7 +22,7 @@
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center mt-3 mb-3" href="{{ route('dashboard') }}">
                 <div class="sidebar-brand-icon">
-                    <img class="img-fluid w-lg" src="/img/logo.png" alt="griff-logo">
+                    <img class="img-fluid w-lg" src="/img/logo.png" alt="griff-logo" loading="lazy">
                 </div>
             </a>
             <!-- Nav Item - Dashboard -->
@@ -112,7 +112,8 @@
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <span class="mr-2 d-none d-lg-inline text-gray-600 medium">{{ Auth::user()->name }}</span>
                                 <img class="img-profile rounded-circle"
-                                    src="/img/undraw_profile.svg">
+                                    src="/img/undraw_profile.svg"
+                                    loading="lazy">
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"

@@ -9,7 +9,7 @@
             <div class="card-body p-0">
                 <div class="row">
                     <div class="col-lg-6 d-none d-lg-block bg-login-image">
-                        <img class="img-fluid h-100" src="/img/login.png" alt="gambar">
+                        <img class="img-fluid h-100" src="/img/bgauth.webp" alt="gambar" loading="lazy">
                     </div>
                     <div class="col-lg-6">
                         <div class="p-5">

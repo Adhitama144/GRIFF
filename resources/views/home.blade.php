@@ -312,7 +312,7 @@
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">
-                <img src="img/logo.png" style="width: 100px;" alt="">
+                <img src="img/logo.png" style="width: 100px;" alt="logo" loading="lazy">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
                 <span class="navbar-toggler-icon"></span>
@@ -338,7 +338,7 @@
     </nav>
 
     <!-- RUNNING TEXT / INFO BAR -->
-    <div class="griff-ticker" aria-label="Pengumuman GRIFF">
+    <!-- <div class="griff-ticker" aria-label="Pengumuman GRIFF">
         <div class="ticker-viewport">
             <div class="ticker-marquee d-flex align-items-center">
                 <i class="bi bi-megaphone-fill me-2"></i>
@@ -347,7 +347,6 @@
                     Hadiah 23 Juta &ensp; | &ensp; Narahubung: Didi 0898-448-4000 &ensp; | &ensp; Formulir:
                     bit.ly/formpendaftaranGRIFF2025
                 </span>
-                <!-- duplikasi teks supaya pergerakan terasa kontinu -->
                 <span class="ms-5">
                     Open Call GRIFF 2025 &ensp;| &ensp; Pendaftaran 29 Juli s/d 25 Agustus 2025 &ensp; | &ensp; Total
                     Hadiah 23 Juta &ensp; | &ensp; Narahubung: Didi 0898-448-4000 &ensp; | &ensp; Formulir:
@@ -355,7 +354,7 @@
                 </span>
             </div>
         </div>
-    </div>
+    </div> -->
 
     <!-- SECTION 1: Hero 2 kolom -->
     <section class="hero">
@@ -373,7 +372,7 @@
                 <div class="col-lg-7 order-1 order-lg-2">
                     <div class="banner-frame">
                         <!-- Ganti src di bawah dengan path file banner kamu -->
-                        <img src="img/banner.jpg" class="w-100 d-block" alt="Banner GRIFF">
+                        <img src="img/banner.webp" class="w-100 d-block" alt="Banner GRIFF" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -382,49 +381,27 @@
 
     <div class="sponsor-slider py-4 bg-light">
         <div class="sponsor-track d-flex align-items-center">
-            <div class="slide-item">
-                <img src="img/sponsor/diskominfo.png" alt="Diskominfo Kota Tegal">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/kota-tegal.png" alt="Kota Tegal">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/bea-cukai.png" alt="Bea Cukai">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/80.png" alt="80Th Merdeka">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/sinema-pantura.png" alt="Sinema Pantura">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/yuhlez.png" alt="Yuhlez Software House">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/spasi.png" alt="Spasi Creative Space">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/diskominfo.png" alt="Diskominfo Kota Tegal">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/kota-tegal.png" alt="Kota Tegal">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/bea-cukai.png" alt="Bea Cukai">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/80.png" alt="80Th Merdeka">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/sinema-pantura.png" alt="Sinema Pantura">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/yuhlez.png" alt="Yuhlez Software House">
-            </div>
-            <div class="slide-item">
-                <img src="img/sponsor/spasi.png" alt="Spasi Creative Space">
-            </div>
+            @for($i = 0; $i < 5; $i++)
+                <div class="slide-item">
+                <img src="img/sponsor/80.png" alt="80Th Merdeka" loading="lazy">
         </div>
+        <a target="_blank" href="https://www.instagram.com/sinemapantura/">
+            <div class="slide-item">
+                <img src="img/sponsor/sinema-pantura.png" alt="Sinema Pantura" loading="lazy">
+            </div>
+        </a>
+        <a target="_blank" href="https://yuhlez.com">
+            <div class="slide-item">
+                <img src="img/sponsor/yuhlez.png" alt="Yuhlez Software House" loading="lazy">
+            </div>
+        </a>
+        <a target="_blank" href="https://spasicreative.space/">
+            <div class="slide-item">
+                <img src="img/sponsor/spasi.png" alt="Spasi Creative Space" loading="lazy">
+            </div>
+        </a>
+        @endfor
+    </div>
     </div>
 
     <!-- SECTION 2: Jadwal Sesi -->
@@ -439,7 +416,7 @@
                 @foreach ($session as $item)
                 <div class="col-md-6 col-lg-4">
                     <div class="card-session h-100">
-                        <img src="{{ $item->poster_url }}" class="w-100" alt="{{ $item->name }}">
+                        <img src="{{ $item->poster_url }}" class="w-100" alt="{{ $item->name }}" loading="lazy">
                         <div class="p-3 p-md-4">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <h4 class="mb-0 fw-bold">{{ $item->name }}</h4>
@@ -483,13 +460,13 @@
 
                         <div class="ratio ratio-21x9 rounded-3 overflow-hidden border border-1 border-light-subtle">
                             <!-- Ganti src berikut bila punya link peta lokasi -->
-                            <iframe src="https://www.google.com/maps?q=Kota%20Tegal&output=embed" allowfullscreen=""
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.238940090679!2d109.13399767499597!3d-6.861942193136576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6fb7645206aaab%3A0xeb50e33dd2d95bdd!2sSinema%20Pantura!5e0!3m2!1sid!2sid!4v1755798948979!5m2!1sid!2sid" allowfullscreen=""
                                 loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
 
                         <div class="mt-4">
-                            <a href="https://wa.me/628984484000" class="btn btn-light btn-md me-2">WhatsApp</a>
-                            <a href="#" class="btn btn-outline-light btn-md me-2">Instagram</a>
+                            <a target="_blank" href="https://wa.me/628984484000" class="btn btn-light btn-md me-2">WhatsApp</a>
+                            <a target="_blank" href="https://www.instagram.com/sinemapantura/" class="btn btn-outline-light btn-md me-2">Instagram</a>
                         </div>
                     </div>
                 </div>

@@ -86,7 +86,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <img src="" alt="" id="poster" class="img-fluid">
+                <img src="" alt="" id="poster" class="img-fluid" loading="lazy">
             </div>
         </div>
     </div>

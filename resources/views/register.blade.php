@@ -8,7 +8,7 @@
         <div class="card-body p-0">
             <div class="row">
                 <div class="col-lg-5 d-none d-lg-block bg-register-image">
-                    <img class="img-fluid h-100" src="/img/register.png" alt="register">
+                    <img class="img-fluid h-100" src="/img/bgauth.webp" alt="register" loading="lazy">
                 </div>
                 <div class="col-lg-7">
                     <div class="p-5">

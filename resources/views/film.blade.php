@@ -190,7 +190,7 @@
                             <h6 class="m-0 font-weight-bold text-primary">${film.title}</h6>
                         </div>
                         <div class="card-body d-flex flex-column">
-                            <img class="card-img-top mb-3" src="${film.poster_url}" alt="${film.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover;">
+                            <img class="card-img-top mb-3" src="${film.poster_url}" alt="${film.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover;" loading="lazy">
                             ${film.description}
                             <p class="text-primary">${film.session.name}</p>
                             <div class="mt-auto d-flex justify-content-end">

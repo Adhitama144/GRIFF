@@ -288,7 +288,7 @@
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <img src="/img/logo.png" style="width: 100px;" alt="">
+                <img src="/img/logo.png" style="width: 100px;" alt="" loading="lazy">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
                 <span class="navbar-toggler-icon"></span>
@@ -317,7 +317,7 @@
     <section class="session-hero">
         <div class="container">
             <div class="ratio ratio-21x9 rounded-4 overflow-hidden shadow">
-                <img src="{{ $session->poster_url }}" alt="Banner Sesi" class="w-100 h-100 object-fit-cover">
+                <img src="{{ $session->poster_url }}" alt="Banner Sesi" class="w-100 h-100 object-fit-cover" loading="lazy">
             </div>
         </div>
     </section>
@@ -334,7 +334,7 @@
                         <article class="film-card p-3 p-md-4">
                             <div class="row g-3 g-md-4">
                                 <div class="col-md-4 col-lg-3">
-                                    <img src="{{ $film->poster_url }}" class="film-poster" alt="{{ $film->title }}">
+                                    <img src="{{ $film->poster_url }}" class="film-poster" alt="{{ $film->title }}" loading="lazy">
                                 </div>
                                 <div class="col-md-8 col-lg-9">
                                     <h4 class="mb-2 fw-bold" style="color:var(--griff-blue-600)">{{ $film->title }}</h4>
