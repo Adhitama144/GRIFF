@@ -3,34 +3,6 @@
 @section('title', 'Ticket')
 
 @section('content')
-<style>
-    .timeline {
-        position: relative;
-        margin-left: 20px;
-        padding-left: 20px;
-        border-left: 2px solid #dee2e6;
-        /* garis vertikal */
-    }
-
-    .timeline-item {
-        position: relative;
-        margin-bottom: 40px;
-    }
-
-    .timeline-item::before {
-        content: "";
-        position: absolute;
-        left: -11px;
-        /* sesuaikan dengan border */
-        top: 0;
-        width: 12px;
-        height: 12px;
-        background-color: #6c757d;
-        /* warna titik */
-        border-radius: 50%;
-        border: 2px solid white;
-    }
-</style>
 <!-- Modal Ticket -->
 <div class="modal fade" id="TicketModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
