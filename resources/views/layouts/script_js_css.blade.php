@@ -1,7 +1,8 @@
 <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
 <link href="/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css">
-<link rel="/stylesheet" href="css/font.css">
+<link href="/css/font.css" rel="stylesheet">
 <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+<link href="/js/ckeditor/styles.js" rel="stylesheet">
 <link href="/css/custom.css" rel="stylesheet">
 <style>
     .cke_notifications_area {
@@ -19,5 +20,5 @@
 <script src="/vendor/chart.js/Chart.min.js"></script>
 <script src="/js/demo/chart-area-demo.js"></script>
 <script src="/js/demo/chart-pie-demo.js"></script>
-<script src="https://cdn.ckeditor.com/4.21.0/standard/ckeditor.js"></script>
-<script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
+<script src="/js/ckeditor/ckeditor.js"></script>
+<script src="/js/instascan.min.js"></script>

@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>GRIFF Tickets & Voting</title>
 
-    <link rel="shortcut icon" type="image/ico" href="https://yuhlez.com/assets/logo/yuhlezlogo.png">
+    <link rel="shortcut icon" type="image/ico" href="/img/yuhlezlogo.png">
     <meta name="keywords"
         content="software house tegal, software provider, spasi, creative space, spasi creative space, spasi tegal, sinema pantura, bikin aplikasi tegal, bikin aplikasi, aplikasi tegal, industri kreatif, digital content, software custom, erp, kasir, website tegal, website brbebes, software tegal, tegal, jasa pembuatan website, website murah, custom website, website, web app, yuhlez, solusi bisnis anda">
     <meta name="description" content="The Best Solution For Custom Websites & Web App, Software House Tegal" />
     <meta name="author" content="YUHLEZ" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/vendor/bootstrap-5.3.7/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         :root {
@@ -481,7 +481,7 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/vendor/bootstrap-5.3.7/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
