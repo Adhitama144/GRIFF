@@ -8,13 +8,24 @@ use App\Http\Controllers\Landing;
 use App\Http\Controllers\User;
 use Illuminate\Support\Facades\Route;
 
+// fallback route
 Route::fallback(function () {
     return redirect()->route('home');
 });
 
+// landing page
 Route::get('/', [Landing::class, 'home'])->name('home');
 Route::get('/home', [Landing::class, 'home']);
 Route::get('/session-detail/{id}', [Landing::class, 'SessionDetail'])->name('session.detail');
+
+// check imagick extension
+Route::get('/imagick', function () {
+    if (extension_loaded('imagick')) {
+        return "Imagick terpasang ✅ (versi: " . phpversion('imagick') . ")";
+    } else {
+        return "Imagick TIDAK terpasang ❌";
+    }
+})->name('imagick');
 
 // only for guest without session
 Route::middleware('guest')->group(function () {
