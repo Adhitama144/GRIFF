@@ -198,10 +198,10 @@
 
         .film-poster {
             width: 100%;
-            height: 100%;
+            /* height: 100%; */
             aspect-ratio: 2/3;
             object-fit: cover;
-            border-radius: .75rem;
+            border-radius: .25rem;
         }
 
         .meta-pill {
@@ -357,9 +357,11 @@
                         <div class="cta-card p-4">
                             <h5 class="fw-bold mb-2" style="color:var(--griff-blue-600)">Pesan Tiket {{ $session->name }}</h5>
                             <p class="mb-3 text-secondary">
-                                GRIFF - {{ $session->name }}: Pemutaran & Voting <br>
-                                Lokasi: {{ $session->location }} <br>
-                                Jam: {{ $session->time }} WIB
+                                <b>GRIFF - {{ $session->name }}: Pemutaran & Voting</b> <br>
+                                Location: {{ $session->location }} <br>
+                                Date: {{ $session->date }}<br>
+                                Time: {{ $session->time }} WIB<br>
+                                Cinema: {{ $session->room }} 
                             </p>
 
 
