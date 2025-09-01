@@ -145,7 +145,14 @@
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; yuhlez 2020</span>
+                        <span>
+                            Copyright &copy;
+                            <script>
+                            document.write(new Date().getFullYear())
+                            </script> 
+                            <a href="https://www.yuhlez.com/" target="_blank">YUHLEZ Software House</a>. All rights
+                            reserved.
+                        </span>
                     </div>
                 </div>
             </footer>
