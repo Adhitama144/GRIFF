@@ -211,9 +211,9 @@ function loadFilms(page = 1, search = '') {
                 <div class="col-12 col-md-6 col-lg-3 mb-4">
                     <div class="card shadow h-100">
                         <div class="card-body d-flex flex-column">
-                            <h6 class="m-0 font-weight-bold text-primary">${film.title}</h6>
                             <span class="text-dark mb-3"><b>${film.session.name}</b></span>
                             <img class="card-img-top mb-3" src="${film.poster_url}" alt="${film.title}" style="width:100%;" loading="lazy">
+                            <h6 class="mb-3 font-weight-bold text-primary">${film.title}</h6>
                             
                             <div class="mt-auto d-flex justify-content-end">
                                 <button class="btn btn-warning btn-sm" data-toggle="modal" data-target="#EditFilmModal" data-id="${film.id}" style="margin-right: 10px"><i class="fa fa-edit"></i></button>
