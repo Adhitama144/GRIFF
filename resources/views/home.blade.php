@@ -449,15 +449,15 @@
                                 <span class="badge badge-date px-3 py-2 text-white">{{ $item->date }}</span>
                             </div>
                             <p class="session-meta mt-3">
-                                Lokasi: {{ $item->location }} <br>
-                                Jam: {{ $item->time }} WIB
+                                Location: {{ $item->location }} <br>
+                                Time: {{ $item->time }} WIB
                             </p>
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="text-end">
                                     <h5>Cinema: {{ $item->room }}</h5>
                                 </span>
                                 <span class="text-end">
-                                    <h5>Total Kursi: {{ $item->qty }}</h5>
+                                    <h5>Total Tickets: {{ $item->qty }}</h5>
                                 </span>
                             </div>
                             <a href="{{ route('session.detail', ['id' => $item->id]) }}" class="btn btn-accent text-white w-100 mb-2">Pesan Tiket</a>
