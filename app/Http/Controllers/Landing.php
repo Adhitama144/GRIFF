@@ -44,6 +44,7 @@ class Landing extends Controller
 
         $jumlahKursi = Session::where('id', $id)->first()->qty;
         $jumlahTiketTerjual = Ticket::where('session_id', $id)->count();
+        $available = $jumlahKursi - $jumlahTiketTerjual;
 
         $ready = true;
         if ($jumlahTiketTerjual >= $jumlahKursi) {
@@ -54,6 +55,6 @@ class Landing extends Controller
             $ready = false;
         }
 
-        return view('session-detail', compact('session', 'films', 'ready'));
+        return view('session-detail', compact('session', 'films', 'available', 'ready'));
     }
 }

@@ -361,7 +361,7 @@
                                 Location: {{ $session->location }} <br>
                                 Date: {{ $session->date }}<br>
                                 Time: {{ $session->time }} WIB<br>
-                                Cinema: {{ $session->room }} 
+                                Cinema: {{ $session->room }}
                             </p>
 
 
@@ -369,7 +369,7 @@
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <span class="text-start">
                                         <label class="form-label">Tickets Available</label>
-                                        <h5 class="mt-0">{{ $session->qty }}</h5> {{-- Tampilkan sisa tiket --}}
+                                        <h5 class="mt-0">{{ $available }}</h5>
                                     </span>
                                     <span class="price-free text-white">GRATIS</span>
                                 </div>
