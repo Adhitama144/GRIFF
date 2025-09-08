@@ -58,18 +58,6 @@ class User extends Controller
         }
 
         try {
-            // if user already have active session
-            $activeSession = Ticket::with('session')
-                ->where('user_id', Auth::id())
-                ->whereHas('session', function ($q) {
-                    $q->where('status', 'active');
-                })
-                ->first();
-
-            if ($activeSession) {
-                return back()->with('error', 'Anda masih memiliki tiket aktif.');
-            }
-
             // if session is non active
             if (Session::where('id', $request->id)->first()->status != 'active') {
                 return back()->with('error', 'Maaf, sesi ini sudah tutup.');
