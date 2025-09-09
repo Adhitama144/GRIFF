@@ -381,7 +381,7 @@
                 <div class="col-lg-7 order-1 order-lg-2">
                     <div class="banner-frame">
                         <!-- Ganti src di bawah dengan path file banner kamu -->
-                        <img src="img/banner.webp" class="w-100 d-block" alt="Banner GRIFF" loading="lazy">
+                        <img src="img/bannermain.webp" class="w-100 d-block" alt="Banner GRIFF" loading="lazy">
                     </div>
                 </div>
             </div>
