@@ -35,11 +35,15 @@ class Dashboard extends Controller
         $TicketPresence = Ticket::where('status', 'checked_in')->count();
         $TotalVotes      = Vote::count();
 
-        $tickets = Film::select('films.id', 'films.title', DB::raw('COUNT(tickets.id) as total_tickets'))
-            ->leftJoin('sessions', 'films.session_id', '=', 'sessions.id')
+        $tickets = DB::table('sessions')
+            ->select(
+                'sessions.id',
+                'sessions.name as title',
+                DB::raw('COUNT(tickets.id) as total_tickets')
+            )
             ->leftJoin('tickets', 'sessions.id', '=', 'tickets.session_id')
-            ->groupBy('films.id', 'films.title')
-            ->orderBy('films.title')
+            ->groupBy('sessions.id', 'sessions.name')
+            ->orderBy('sessions.name')
             ->get();
 
         $ticketChart = [
