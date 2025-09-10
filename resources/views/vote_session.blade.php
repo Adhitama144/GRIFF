@@ -17,6 +17,7 @@
                     </div>
                     <div class="col-auto pl-3">
                         <a class="btn btn-primary" href="{{ route('vote_qr', $session->id) }}">Donwload QR</a>
+                        <a class="btn btn-primary" onclick="copyToClipboard(`{{ route('vote') }} + '/' + {{ $session->id }}`)">Copy Link</a>
                     </div>
                 </div>
             </div>
