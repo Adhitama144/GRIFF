@@ -85,7 +85,7 @@
                         }
 
                         .film-card.selected {
-                            border: .25rem solid #55B2E9;
+                            border: .25rem solid #5f33ffff;
                         }
                     </style>
 
