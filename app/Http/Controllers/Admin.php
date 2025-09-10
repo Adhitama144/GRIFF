@@ -620,7 +620,7 @@ class Admin extends Controller
 
     public function vote_session()
     {
-        $sessions = Session::select(['id', 'name', 'status'])->orderBy('created_at', 'desc')->get();
+        $sessions = Session::select(['id', 'name', 'status'])->orderBy('name', 'asc')->get();
         return view('vote_session', ['sessions' => $sessions]);
     }
 
