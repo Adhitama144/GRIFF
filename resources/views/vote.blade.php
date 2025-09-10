@@ -38,7 +38,7 @@
         mirror: false
     });
 
-    // Listener ketika QR berhasil discan
+    // Saat QR berhasil discan
     scanner.addListener('scan', function(content) {
         let id = content.trim();
         window.location.href = '/vote/' + id;
@@ -46,45 +46,68 @@
 
     let cameras = [];
 
-    // Fungsi untuk inisialisasi kamera
-    function initCameras() {
-        Instascan.Camera.getCameras().then(function(foundCameras) {
-            if (foundCameras.length > 0) {
-                cameras = foundCameras;
+    async function initCameras() {
+        try {
+            cameras = await Instascan.Camera.getCameras();
 
-                let cameraSelect = document.getElementById('cameraSelect');
-                cameraSelect.innerHTML = '';
+            let cameraSelect = document.getElementById('cameraSelect');
+            cameraSelect.innerHTML = '';
 
-                // Isi dropdown
-                cameras.forEach((cam, i) => {
-                    let option = document.createElement('option');
-                    option.value = i;
-                    option.text = cam.name || `Kamera ${i + 1}`;
-                    cameraSelect.appendChild(option);
-                });
+            // isi dropdown
+            cameras.forEach((cam, i) => {
+                let option = document.createElement('option');
+                option.value = i;
+                option.text = cam.name || `Kamera ${i + 1}`;
+                cameraSelect.appendChild(option);
+            });
 
-                // Cari kamera belakang kalau ada
-                let backCam = cameras.find(cam => cam.name.toLowerCase().includes('back')) || cameras[0];
-                scanner.start(backCam);
+            // default pilih kamera belakang kalau ada
+            let backCam = cameras.find(cam => cam.name.toLowerCase().includes('back')) || cameras[0];
+            await startCamera(backCam);
 
-                // Event kalau user ganti kamera
-                cameraSelect.addEventListener('change', function() {
-                    let camIndex = parseInt(this.value);
-                    if (cameras[camIndex]) {
-                        scanner.start(cameras[camIndex]);
-                    }
-                });
-            } else {
-                console.error('Tidak ada kamera ditemukan.');
-                alert('Kamera tidak ditemukan.');
-            }
-        }).catch(function(e) {
+            // event ganti kamera
+            cameraSelect.addEventListener('change', function() {
+                let camIndex = parseInt(this.value);
+                if (cameras[camIndex]) {
+                    startCamera(cameras[camIndex]);
+                }
+            });
+
+        } catch (e) {
             console.error(e);
             alert('Gagal mengakses kamera: ' + e);
-        });
+        }
     }
 
-    // Safari iOS butuh interaksi user dulu sebelum bisa start kamera
+    async function startCamera(camera) {
+        try {
+            // Deteksi iPhone Safari
+            let isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isiOS) {
+                // Paksa kamera belakang di iOS Safari
+                let facingMode = camera.name.toLowerCase().includes('back') ? "environment" : "user";
+
+                let stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: facingMode
+                    }
+                });
+
+                scanner.stop(); // stop dulu kalau ada yang jalan
+                scanner.video.srcObject = stream;
+                scanner.start(); // restart scanner
+            } else {
+                // selain iOS bisa langsung
+                await scanner.start(camera);
+            }
+        } catch (e) {
+            console.error("Gagal start kamera:", e);
+            alert("Tidak bisa menyalakan kamera: " + e);
+        }
+    }
+
+    // Safari iOS butuh interaksi user dulu
     document.getElementById('startScan').addEventListener('click', () => {
         initCameras();
     });
