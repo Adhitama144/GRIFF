@@ -35,11 +35,11 @@ class User extends Controller
     {
         $ticket = Ticket::where('id', $id)->where('user_id', Auth::user()->id)->first();
 
-        $qr = QrCode::size(500)->margin(2)->generate($ticket->id);
+        $qr = QrCode::size(500)->margin(2)->generate($ticket->qr_code);
 
         return response($qr)
             ->header('Content-Type', 'image/svg+xml')
-            ->header('Content-Disposition', 'attachment; filename="' . $ticket->id . '.svg"');
+            ->header('Content-Disposition', 'attachment; filename="' . $ticket->qr_code . '.svg"');
     }
 
     public function BuyTicket(Request $request)

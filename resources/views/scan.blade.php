@@ -28,14 +28,22 @@
 
         split = id.split('/');
 
+        console.log(split);
+
+
         let session = '{{ $session->id }}';
+        let user = '';
+
 
         if (split[0] != session) {
             showAlert('danger', 'Tiket tidak valid!');
             return;
         }
 
-        fetch(`/check-in/${id}`)
+        session = split[0];
+        user = split[1];
+
+        fetch(`/check-in/${session}/${user}`)
             .then(response => {
                 if (!response.ok) {
                     throw new Error("Check-in gagal");
