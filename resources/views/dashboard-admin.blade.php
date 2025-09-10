@@ -3,6 +3,12 @@
 @section('title', 'Dashboard')
 
 @section('content')
+<style>
+    .scrollable {
+        max-height: 40vh;
+        overflow-y: auto;
+    }
+</style>
 <div class="row mb-4 mx-2">
     <div class="row">
         <div class="col-xl-3 col-md-6 mb-4">
@@ -154,39 +160,39 @@
                 <h6 class="m-0 font-weight-bold text-primary">Film Voting</h6>
             </div>
             <div class="card-body">
-                @php
-                $voteData = collect($voteChart['data'] ?? []);
-                $voteSum = max($voteData->sum(), 0); // total semua vote
-                $voteCount = $voteData->count();
-                @endphp
+                <div class="scrollable px-2">
+                    @php
+                    $voteData = collect($voteChart['data'] ?? []);
+                    $voteSum = max($voteData->sum(), 0); // total semua vote
+                    $voteCount = $voteData->count();
+                    @endphp
 
-                @if($voteCount === 0)
-                <div class="text-center text-muted py-5">
-                    Belum ada data voting untuk ditampilkan.
+                    @if($voteCount === 0)
+                    <div class="text-center text-muted py-5">
+                        Belum ada data voting untuk ditampilkan.
+                    </div>
+                    @else
+                    @foreach($voteChart['labels'] as $i => $film)
+                    @php
+                    $votes = $voteChart['data'][$i] ?? 0;
+                    $percent = $voteSum > 0 ? round(($votes / $voteSum) * 100) : 0;
+
+                    $bs = ['bg-primary','bg-success','bg-info','bg-warning','bg-danger','bg-secondary','bg-dark'];
+                    $barClass = $bs[$i % count($bs)];
+                    @endphp
+
+                    <h4 class="small text-dark font-weight-bold">
+                        {{ $film }}
+                        <span class="float-right">{{ $votes }} vote{{ $votes==1?'':'s' }} ({{ $percent }}%)</span>
+                    </h4>
+                    <div class="progress mb-4">
+                        <div class="progress-bar {{ $barClass }}" role="progressbar"
+                            style="width: {{ $percent }}%"
+                            aria-valuenow="{{ $percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    @endforeach
+                    @endif
                 </div>
-                @else
-                @foreach($voteChart['labels'] as $i => $film)
-                @php
-                $votes = $voteChart['data'][$i] ?? 0;
-                // Persentase sebagai porsi dari total vote (semua bar share total 100%)
-                $percent = $voteSum > 0 ? round(($votes / $voteSum) * 100) : 0;
-
-                // Variasi warna bootstrap bergilir (dinamis, tidak hardcode tetap)
-                $bs = ['bg-primary','bg-success','bg-info','bg-warning','bg-danger','bg-secondary','bg-dark'];
-                $barClass = $bs[$i % count($bs)];
-                @endphp
-
-                <h4 class="small font-weight-bold">
-                    {{ $film }}
-                    <span class="float-right">{{ $votes }} vote{{ $votes==1?'':'s' }} ({{ $percent }}%)</span>
-                </h4>
-                <div class="progress mb-4">
-                    <div class="progress-bar {{ $barClass }}" role="progressbar"
-                        style="width: {{ $percent }}%"
-                        aria-valuenow="{{ $percent }}" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                @endforeach
-                @endif
             </div>
         </div>
     </div>
