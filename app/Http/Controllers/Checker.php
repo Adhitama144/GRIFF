@@ -9,7 +9,7 @@ class Checker extends Controller
 {
     public function CheckIn()
     {
-        $sessions = Session::all();
+        $sessions = Session::orderBy('name', 'asc')->get();
         return view('checkin', compact('sessions'));
     }
 
