@@ -50,7 +50,7 @@ class Dashboard extends Controller
         $votes = Film::select('films.id', 'films.title', DB::raw('COUNT(votes.id) as total_votes'))
             ->leftJoin('votes', 'films.id', '=', 'votes.film_id')
             ->groupBy('films.id', 'films.title')
-            ->orderBy('films.title')
+            ->orderBy('total_votes', 'desc')
             ->get();
 
         $voteChart = [
