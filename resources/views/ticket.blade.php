@@ -37,6 +37,7 @@
                             <span class="mx-2 text-dark">|</span>
                             <p id="TicketSeat" class="text-dark"></p>
                         </div>
+                        <p id="status"></p>
                         <div class="d-flex align-items-center justify-content-center">
                             <img src="" alt="qr" id="QrCode" loading="lazy" class="img-fluid">
                         </div>
@@ -118,6 +119,13 @@
             $('#SessionLocation').text(data.ticket.session.location);
             $('#SessionRoom').text('Cinema ' + data.ticket.session.room);
             $('#TicketSeat').text('Kursi ' + data.ticket.seat);
+            if (data.ticket.status == 'checked_in') {
+                $('#status').text('Status: Checked In');
+                $('#status').addClass('text-success');
+            } else {
+                $('#status').text('Status: Not Checked In');
+                $('#status').addClass('text-danger');
+            }
             $('#QrCode').attr('src', '/ticket-qr/' + data.ticket.id);
             $('.loading-spinner').hide();
             $('#TicketModal form').fadeIn();
