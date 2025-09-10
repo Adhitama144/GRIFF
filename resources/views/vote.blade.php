@@ -18,7 +18,18 @@
     <!-- Dropdown untuk pilih kamera -->
     <select id="cameraSelect" class="form-select w-75 mb-3"></select>
 
-    <video id="preview" class="border rounded shadow"></video>
+    <!-- Video preview -->
+    <video id="preview"
+        class="border rounded shadow"
+        playsinline
+        autoplay
+        muted>
+    </video>
+
+    <!-- Tombol agar iOS bisa start kamera -->
+    <button id="startScan" class="btn btn-primary mt-3">
+        Mulai Scan
+    </button>
 </div>
 
 <script>
@@ -27,38 +38,55 @@
         mirror: false
     });
 
+    // Listener ketika QR berhasil discan
     scanner.addListener('scan', function(content) {
         let id = content.trim();
         window.location.href = '/vote/' + id;
     });
 
-    Instascan.Camera.getCameras().then(function(cameras) {
-        if (cameras.length > 0) {
-            let cameraSelect = document.getElementById('cameraSelect');
+    let cameras = [];
 
-            // isi dropdown dengan daftar kamera
-            cameras.forEach((cam, i) => {
-                let option = document.createElement('option');
-                option.value = i;
-                option.text = cam.name || `Kamera ${i + 1}`;
-                cameraSelect.appendChild(option);
-            });
+    // Fungsi untuk inisialisasi kamera
+    function initCameras() {
+        Instascan.Camera.getCameras().then(function(foundCameras) {
+            if (foundCameras.length > 0) {
+                cameras = foundCameras;
 
-            // start kamera default (pertama)
-            scanner.start(cameras[0]);
+                let cameraSelect = document.getElementById('cameraSelect');
+                cameraSelect.innerHTML = '';
 
-            // kalau user ganti kamera
-            cameraSelect.addEventListener('change', function() {
-                let camIndex = parseInt(this.value);
-                if (cameras[camIndex]) {
-                    scanner.start(cameras[camIndex]);
-                }
-            });
-        } else {
-            console.error('Tidak ada kamera ditemukan.');
-        }
-    }).catch(function(e) {
-        console.error(e);
+                // Isi dropdown
+                cameras.forEach((cam, i) => {
+                    let option = document.createElement('option');
+                    option.value = i;
+                    option.text = cam.name || `Kamera ${i + 1}`;
+                    cameraSelect.appendChild(option);
+                });
+
+                // Cari kamera belakang kalau ada
+                let backCam = cameras.find(cam => cam.name.toLowerCase().includes('back')) || cameras[0];
+                scanner.start(backCam);
+
+                // Event kalau user ganti kamera
+                cameraSelect.addEventListener('change', function() {
+                    let camIndex = parseInt(this.value);
+                    if (cameras[camIndex]) {
+                        scanner.start(cameras[camIndex]);
+                    }
+                });
+            } else {
+                console.error('Tidak ada kamera ditemukan.');
+                alert('Kamera tidak ditemukan.');
+            }
+        }).catch(function(e) {
+            console.error(e);
+            alert('Gagal mengakses kamera: ' + e);
+        });
+    }
+
+    // Safari iOS butuh interaksi user dulu sebelum bisa start kamera
+    document.getElementById('startScan').addEventListener('click', () => {
+        initCameras();
     });
 </script>
 @endsection
