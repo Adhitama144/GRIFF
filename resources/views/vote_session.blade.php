@@ -25,4 +25,10 @@
     </div>
     @endforeach
 </div>
+<script>
+    function copy(text) {
+        navigator.clipboard.writeText("{{ route('vote') }}" + '/' + text);
+        alert('Link Copied');
+    }
+</script>
 @endsection
