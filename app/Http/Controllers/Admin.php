@@ -33,7 +33,7 @@ class Admin extends Controller
             'end_time',
             'poster_url',
             'status',
-        ])->orderBy('created_at', 'desc');
+        ])->orderBy('name', 'asc');
 
         return DataTables::of($query)
             ->addIndexColumn()
