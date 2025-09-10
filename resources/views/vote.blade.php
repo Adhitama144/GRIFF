@@ -14,10 +14,6 @@
 
 <div class="d-flex align-items-center flex-column" style="min-height: 80vh;">
     <div id="alert-container" class="mt-3 w-100 px-3"></div>
-
-    <!-- Dropdown untuk pilih kamera -->
-    <select id="cameraSelect" class="form-select w-75 mb-3"></select>
-
     <video id="preview" class="border rounded shadow"></video>
 </div>
 
@@ -29,31 +25,23 @@
 
     scanner.addListener('scan', function(content) {
         let id = content.trim();
+
+        // reedirect ke halaman vote
         window.location.href = id;
     });
 
     Instascan.Camera.getCameras().then(function(cameras) {
         if (cameras.length > 0) {
-            let cameraSelect = document.getElementById('cameraSelect');
+            // Cari kamera belakang
+            let backCamera = cameras.find(cam => cam.name.toLowerCase().includes('back'));
 
-            // isi dropdown dengan daftar kamera
-            cameras.forEach((cam, i) => {
-                let option = document.createElement('option');
-                option.value = i;
-                option.text = cam.name || `Kamera ${i + 1}`;
-                cameraSelect.appendChild(option);
-            });
-
-            // start kamera default (pertama)
-            scanner.start(cameras[0]);
-
-            // kalau user ganti kamera
-            cameraSelect.addEventListener('change', function() {
-                let camIndex = parseInt(this.value);
-                if (cameras[camIndex]) {
-                    scanner.start(cameras[camIndex]);
-                }
-            });
+            if (backCamera) {
+                // Jika ada kamera belakang, pakai itu
+                scanner.start(backCamera);
+            } else {
+                // Kalau tidak ada, pakai kamera pertama (biasanya depan)
+                scanner.start(cameras[0]);
+            }
         } else {
             console.error('Tidak ada kamera ditemukan.');
         }
