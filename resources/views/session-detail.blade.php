@@ -369,7 +369,7 @@
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <span class="text-start">
                                         <label class="form-label">Tickets Available</label>
-                                        <h5 class="mt-0">{{ $available }}</h5>
+                                        <h5 class="mt-0">{{ $available }} / {{ $jumlahKursi }}</h5>
                                     </span>
                                     <span class="price-free text-white">GRATIS</span>
                                 </div>
