@@ -55,6 +55,6 @@ class Landing extends Controller
             $ready = false;
         }
 
-        return view('session-detail', compact('session', 'films', 'available', 'ready'));
+        return view('session-detail', compact('session', 'films', 'available', 'ready', 'jumlahKursi'));
     }
 }
