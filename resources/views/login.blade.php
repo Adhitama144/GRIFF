@@ -22,46 +22,10 @@
                                 {{ session('error') }}
                             </div>
                             @endif
-                            <form class="user" method="POST" action="{{ route('login.handle') }}">
-                                @csrf
-                                <div class="form-group">
-                                    <input type="email" class="form-control form-control-user"
-                                        id="email" name="email" placeholder="Email" required>
-                                </div>
-                                <div class="form-group position-relative">
-                                    <input type="password" class="form-control form-control-user"
-                                        id="password" name="password" placeholder="Password" required>
-                                    <button type="button" class="btn position-absolute p-0 border-0 bg-transparent"
-                                        style="right: 10px; top: 50%; transform: translateY(-50%);"
-                                        onclick="togglePassword()">
-                                        <i id="toggleIcon" class="fas fa-eye"></i>
-                                    </button>
-                                </div>
-
-                                <script>
-                                    function togglePassword() {
-                                        const input = document.getElementById("password");
-                                        const icon = document.getElementById("toggleIcon");
-
-                                        if (input.type === "password") {
-                                            input.type = "text";
-                                            icon.classList.remove("fa-eye");
-                                            icon.classList.add("fa-eye-slash");
-                                        } else {
-                                            input.type = "password";
-                                            icon.classList.remove("fa-eye-slash");
-                                            icon.classList.add("fa-eye");
-                                        }
-                                    }
-                                </script>
-                                <input type="submit" value="Login" class="btn btn-primary btn-user btn-block">
-                            </form>
-                            <a class="mt-1 btn btn-link mb-0" href="">Forgot Password</a>
-                            <hr class="my-1">
-                            <div class="d-flex justify-content-center align-items-center">
-                                <p class="mb-0 mr-2">Don't have an account?</p>
-                                <a href="{{ route('register') }}">Register</a>
-                            </div>
+                            <a href="{{ route('oauth.google') }}" class="btn btn-light btn-block btn-lg shadow-lg mt-3">
+                                <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google Logo"
+                                    class="me-2 mb-1" width="22" height="22"> Lanjutkan dengan Google
+                            </a>
                         </div>
                     </div>
                 </div>

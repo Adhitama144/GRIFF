@@ -489,12 +489,11 @@ class Admin extends Controller
         $query = User::select([
             'id',
             'name',
-            'whatsapp',
             'email',
             'role',
         ])
             ->where('role', 'checker')
-            ->orderBy('created_at', 'desc');
+            ->orderBy('name', 'asc');
 
         return DataTables::of($query)
             ->addIndexColumn()
@@ -503,13 +502,6 @@ class Admin extends Controller
             })
             ->addColumn('action', function ($user) {
                 return '<div class="d-flex">
-                            <button type="button" class="btn btn-warning btn-rounded" 
-                                style="color: #ffffff; margin-right: 10px" 
-                                data-toggle="modal" 
-                                data-target="#EditUserModal" 
-                                data-id="' . $user->id . '">
-                                <i class="fa fa-edit"></i>
-                            </button>
                             <button type="button" class="btn btn-danger btn-rounded" 
                                 style="color: #ffffff" 
                                 data-toggle="modal" 
@@ -523,26 +515,11 @@ class Admin extends Controller
             ->make(true);
     }
 
-    public function user_data_id($id)
-    {
-        return response()->json(User::where('id', $id)->first());
-    }
-
     public function user_create(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
-            'whatsapp' => 'required|string|max:20',
             'email' => 'required|string|email|max:255|unique:users,email',
-            'password' => [
-                'required',
-                'string',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->numbers()
-                    ->symbols()
-            ],
         ]);
 
         if ($validator->fails()) {
@@ -554,9 +531,7 @@ class Admin extends Controller
         try {
             User::create([
                 'name' => $request->name,
-                'whatsapp' => $request->whatsapp,
                 'email' => $request->email,
-                'password' => $request->password,
                 'role' => 'checker'
             ]);
         } catch (\Throwable $th) {
@@ -564,34 +539,6 @@ class Admin extends Controller
         }
 
         return back()->with('success', 'User created successfully');
-    }
-
-    public function user_update(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'edit_id' => 'required|string',
-            'edit_name' => 'required|string|max:255',
-            'edit_whatsapp' => 'required|string|max:20',
-            'edit_email' => 'required|string|email|max:255|unique:users,email,' . $request->edit_id,
-        ]);
-
-        if ($validator->fails()) {
-            return back()
-                ->with('error', $validator->errors()->first())
-                ->withInput();
-        }
-
-        try {
-            User::where('id', $request->edit_id)->update([
-                'name' => $request->edit_name,
-                'whatsapp' => $request->edit_whatsapp,
-                'email' => $request->edit_email,
-            ]);
-        } catch (\Throwable $th) {
-            return back()->with('error', 'Failed to update user');
-        }
-
-        return back()->with('success', 'User updated successfully');
     }
 
     public function user_delete(Request $request)

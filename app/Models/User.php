@@ -13,12 +13,29 @@ class User extends Authenticatable
     public $incrementing = false;
     protected $keyType = 'string';
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'name',
-        'password',
-        'whatsapp',
         'email',
         'role',
+        // Kolom baru
+        'tempat_lahir',
+        'tanggal_lahir',
+        'jenis_kelamin',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'remember_token',
+        // 'password' dihapus dari sini karena kolomnya sudah tidak ada
     ];
 
     protected static function boot()
@@ -37,13 +54,5 @@ class User extends Authenticatable
         return $this->hasMany(Ticket::class);
     }
 
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    public function setPasswordAttribute($value)
-    {
-        $this->attributes['password'] = bcrypt($value);
-    }
+    // Method setPasswordAttribute dihapus karena kolom password sudah tidak ada.
 }

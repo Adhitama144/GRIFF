@@ -32,83 +32,11 @@
                         <input class="form-control" type="text" name="name" required>
                     </div>
                     <div class="form-group">
-                        <label>WhatsApp</label>
-                        <input class="form-control" type="text" name="whatsapp" required>
-                    </div>
-                    <div class="form-group">
                         <label>Email</label>
                         <input class="form-control" type="email" name="email" required>
                     </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <div class="input-group">
-                            <input id="password" class="form-control" type="password" name="password" required>
-                            <div class="input-group-append">
-                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password', 'password-icon')">
-                                    <i id="password-icon" class="fa fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <script>
-                        function togglePassword(inputId, iconId) {
-                            const input = document.getElementById(inputId);
-                            const icon = document.getElementById(iconId);
-
-                            if (input.type === "password") {
-                                input.type = "text";
-                                icon.classList.remove("fa-eye");
-                                icon.classList.add("fa-eye-slash");
-                            } else {
-                                input.type = "password";
-                                icon.classList.remove("fa-eye-slash");
-                                icon.classList.add("fa-eye");
-                            }
-                        }
-                    </script>
                     <div class="d-flex justify-content-end">
                         <button class="btn btn-primary" type="submit">Create</button>
-                        <button class="btn btn-secondary ml-2" type="button" data-dismiss="modal">Cancel</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Modal Edit User -->
-<div class="modal fade" id="EditUserModal" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Edit User</h5> <button class="close" type="button" data-dismiss="modal"> <span>&times;</span> </button>
-            </div>
-            <div class="modal-body">
-                <div class="loading-spinner text-center py-4" style="display:none;">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="sr-only">Loading...</span>
-                    </div>
-                    <p class="mt-2 mb-0">Memuat data...</p>
-                </div>
-
-                <form method="post" action="{{ route('user.update') }}">
-                    @csrf
-                    <input type="hidden" name="edit_id" id="edit_id">
-                    <div class="form-group">
-                        <label>Name</label>
-                        <input class="form-control" type="text" name="edit_name" id="edit_name" required>
-                    </div>
-                    <div class="form-group">
-                        <label>WhatsApp</label>
-                        <input class="form-control" type="text" name="edit_whatsapp" id="edit_whatsapp" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input class="form-control" type="email" name="edit_email" id="edit_email" required>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <button class="btn btn-primary" type="submit">Update</button>
                         <button class="btn btn-secondary ml-2" type="button" data-dismiss="modal">Cancel</button>
                     </div>
                 </form>
@@ -155,7 +83,6 @@
                     <tr>
                         <th>NO</th>
                         <th>NAME</th>
-                        <th>WHATSAPP</th>
                         <th>EMAIL</th>
                         <th>ROLE</th>
                         <th>ACTION</th>
@@ -181,9 +108,6 @@
                     data: 'name'
                 },
                 {
-                    data: 'whatsapp'
-                },
-                {
                     data: 'email'
                 },
                 {
@@ -195,26 +119,6 @@
                     searchable: false
                 }
             ]
-        });
-    });
-
-    $(document).on('click', '[data-target="#EditUserModal"]', function() {
-        let id = $(this).data('id');
-
-        $('#EditUserModal form').hide();
-        $('.loading-spinner').show();
-
-        $('#EditUserModal').modal('show');
-
-        $.get(`/user/data/${id}`, function(data) {
-            $('#edit_id').val(data.id);
-            $('#edit_name').val(data.name);
-            $('#edit_whatsapp').val(data.whatsapp);
-            $('#edit_email').val(data.email);
-            $('#edit_role').val(data.role);
-
-            $('.loading-spinner').hide();
-            $('#EditUserModal form').fadeIn();
         });
     });
 

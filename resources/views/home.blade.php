@@ -94,6 +94,7 @@
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
             opacity: 1;
         }
+
         /* Section Hero */
         .hero {
             background:
@@ -338,7 +339,6 @@
                     @else
                     <li class="nav-item ms-lg-2">
                         <a class="btn btn-lg btn-light me-2" href="{{ route('login') }}"><B>Login</B></a>
-                        <a class="btn btn-lg btn-outline-light" href="{{ route('register') }}"><b>Register</b></a>
                     </li>
                     @endif
                 </ul>
@@ -390,44 +390,44 @@
 
     <div class="sponsor-slider py-4 bg-light">
         <div class="sponsor-track d-flex align-items-center">
-        @for($i = 0; $i < 12; $i++)
-        <a target="_blank" href="https://www.instagram.com/sinemapantura/">
-            <div class="slide-item">
-                <img src="img/sponsor/hut80.png" alt="Sinema Pantura" loading="lazy">
-            </div>
-        </a>
-        <a target="_blank" href="https://www.instagram.com/sinemapantura/">
-            <div class="slide-item mx-2">
-                <img src="img/sponsor/sp.png" alt="Sinema Pantura" loading="lazy">
-            </div>
-        </a>
-        <a target="_blank" href="https://spasicreative.space/">
-            <div class="slide-item mx-1">
-                <img src="img/sponsor/scs.png" alt="Spasi Creative Space" loading="lazy">
-            </div>
-        </a>
-        <a target="_blank" href="https://yuhlez.com">
-            <div class="slide-item mx-1">
-                <img src="img/sponsor/ysh.png" alt="Yuhlez Software House" loading="lazy">
-            </div>
-        </a>
-        <a target="_blank" href="https://yuhlez.com">
-            <div class="slide-item">
-                <img src="img/sponsor/kominfo.png" alt="Spasi Creative Space" loading="lazy">
-            </div>
-        </a>
-        <a target="_blank" href="https://yuhlez.com">
-            <div class="slide-item">
-                <img src="img/sponsor/tegalkota.png" alt="Spasi Creative Space" loading="lazy">
-            </div>
-        </a>
-        <a target="_blank" href="https://yuhlez.com">
-            <div class="slide-item">
-                <img src="img/sponsor/beacukai.png" alt="Spasi Creative Space" loading="lazy">
-            </div>
-        </a>
-        @endfor
-    </div>
+            @for($i = 0; $i < 12; $i++)
+                <a target="_blank" href="https://www.instagram.com/sinemapantura/">
+                <div class="slide-item">
+                    <img src="img/sponsor/hut80.png" alt="Sinema Pantura" loading="lazy">
+                </div>
+                </a>
+                <a target="_blank" href="https://www.instagram.com/sinemapantura/">
+                    <div class="slide-item mx-2">
+                        <img src="img/sponsor/sp.png" alt="Sinema Pantura" loading="lazy">
+                    </div>
+                </a>
+                <a target="_blank" href="https://spasicreative.space/">
+                    <div class="slide-item mx-1">
+                        <img src="img/sponsor/scs.png" alt="Spasi Creative Space" loading="lazy">
+                    </div>
+                </a>
+                <a target="_blank" href="https://yuhlez.com">
+                    <div class="slide-item mx-1">
+                        <img src="img/sponsor/ysh.png" alt="Yuhlez Software House" loading="lazy">
+                    </div>
+                </a>
+                <a target="_blank" href="https://yuhlez.com">
+                    <div class="slide-item">
+                        <img src="img/sponsor/kominfo.png" alt="Spasi Creative Space" loading="lazy">
+                    </div>
+                </a>
+                <a target="_blank" href="https://yuhlez.com">
+                    <div class="slide-item">
+                        <img src="img/sponsor/tegalkota.png" alt="Spasi Creative Space" loading="lazy">
+                    </div>
+                </a>
+                <a target="_blank" href="https://yuhlez.com">
+                    <div class="slide-item">
+                        <img src="img/sponsor/beacukai.png" alt="Spasi Creative Space" loading="lazy">
+                    </div>
+                </a>
+                @endfor
+        </div>
     </div>
 
     <!-- SECTION 2: Jadwal Sesi -->

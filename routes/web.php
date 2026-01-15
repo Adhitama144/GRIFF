@@ -30,17 +30,14 @@ Route::get('/imagick', function () {
 // only for guest without session
 Route::middleware('guest')->group(function () {
     Route::get('/login', [Auth::class, 'login'])->name('login');
-    Route::post('/login', [Auth::class, 'login_handle'])->name('login.handle');
-    Route::get('/register', [Auth::class, 'register'])->name('register');
-    Route::post('/register', [Auth::class, 'register_handle'])->name('register.handle');
+    Route::get('/oauth/google', [Auth::class, 'redirectToProvider'])->name('oauth.google');
+    Route::get('/oauth/google/callback', [Auth::class, 'handleProviderCallback'])->name('oauth.google.callback');
 });
 
 // only for user after have session
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
     Route::get('/profile', [Dashboard::class, 'profile'])->name('profile');
-    Route::post('/update-profile', [Dashboard::class, 'profile_update'])->name('profile.update');
-    Route::post('/change-password', [Dashboard::class, 'change_password'])->name('change.password');
     Route::get('/logout', [Auth::class, 'logout'])->name('logout');
 });
 
@@ -73,9 +70,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/user', [Admin::class, 'user'])->name('user');
     Route::get('/user/data', [Admin::class, 'user_data'])->name('user.data');
-    Route::get('/user/data/{id}', [Admin::class, 'user_data_id'])->name('user.data.id');
     Route::post('/user-create', [Admin::class, 'user_create'])->name('user.create');
-    Route::post('/user-update', [Admin::class, 'user_update'])->name('user.update');
     Route::post('/user-delete', [Admin::class, 'user_delete'])->name('user.delete');
 
     Route::get('/film', [Admin::class, 'film'])->name('film');
