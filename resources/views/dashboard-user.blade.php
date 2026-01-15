@@ -3,6 +3,11 @@
 @section('title', 'Dashboard')
 
 @section('content')
+@if (session('success'))
+<div class="mb-3 alert alert-success">
+    {{ session('success') }}
+</div>
+@endif
 <h1>Hello {{ Auth::user()->name }}</h1>
 <div class="row mt-3">
     <div class="col-xl-3 col-md-6 mb-4" onclick="window.location=`{{ route('ticket') }}`" style="cursor: pointer;">

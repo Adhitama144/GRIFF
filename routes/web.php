@@ -6,6 +6,7 @@ use App\Http\Controllers\Checker;
 use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Landing;
 use App\Http\Controllers\User;
+use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
 // fallback route
@@ -35,14 +36,20 @@ Route::middleware('guest')->group(function () {
 });
 
 // only for user after have session
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth'])->group(function () {
+    Route::get('/verify', [VerificationController::class, 'show'])->name('verify');
+    Route::post('/verify/submit', [VerificationController::class, 'store'])->name('verify.submit');
+});
+
+// only for user after have verified session
+Route::middleware(['auth', 'check.name'])->group(function () {
     Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
     Route::get('/profile', [Dashboard::class, 'profile'])->name('profile');
     Route::get('/logout', [Auth::class, 'logout'])->name('logout');
 });
 
 // only for session role user
-Route::middleware(['auth', 'role:user'])->group(function () {
+Route::middleware(['auth', 'role:user', 'check.name'])->group(function () {
     Route::get('/ticket', [User::class, 'Ticket'])->name('ticket');
     Route::get('/ticket/{id}', [User::class, 'TicketDetail'])->name('ticket.detail');
     Route::get('/ticket-qr/{id}', [User::class, 'TicketQR'])->name('ticket.qr');
