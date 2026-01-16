@@ -15,7 +15,7 @@ class AdminUserSeeder extends Seeder
     {
         // Menggunakan updateOrCreate agar jika dijalankan 2x tidak error (duplikat)
         User::updateOrCreate(
-            ['email' => 'adhitamaafriansyah543143@gmail.com'], // Kunci pencarian
+            ['email' => 'adhitamaafriansyah@gmail.com'], // Kunci pencarian
             [
                 'name'          => 'Adhitama Afriansyah', // Nama disesuaikan
                 'role'          => 'admin',
@@ -29,7 +29,7 @@ class AdminUserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'hanifcraft25@gmail.com'], // Kunci pencarian
             [
-                'name'          => 'Adhitama Afriansyah', // Nama disesuaikan
+                'name'          => 'M. Ibrahim Hanif', // Nama disesuaikan
                 'role'          => 'admin',
                 // Data pelengkap (silakan sesuaikan jika perlu)
                 'tempat_lahir'  => 'Jakarta',
