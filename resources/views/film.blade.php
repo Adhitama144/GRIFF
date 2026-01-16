@@ -32,7 +32,7 @@
                         <div class="col-lg-5">
                             <div class="form-group mb-3">
                                 <label>Session</label>
-                                <select class="form-control" name="session_id" id="session_id" required>
+                                <select class="form-control" name="session_id" id="session_id">
                                     @foreach ($sessions as $item)
                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                     @endforeach
@@ -51,6 +51,14 @@
                                 <label>Poster</label>
                                 <input class="form-control-file" type="file" name="poster" required
                                     accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                            </div>
+                            <div class="form-group">
+                                <label>Team Name</label>
+                                <input class="form-control" type="text" name="team_name" required placeholder="Enter Team Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Member</label>
+                                <input class="form-control" type="text" name="members" required placeholder="Enter Team Member">
                             </div>
                         </div>
                         <div class="col-lg-7">
@@ -96,7 +104,7 @@
                             <input type="hidden" id="edit_id" name="edit_id">
                             <div class="form-group mb-3">
                                 <label>Session</label>
-                                <select class="form-control" name="edit_session_id" id="edit_session_id" required>
+                                <select class="form-control" name="edit_session_id" id="edit_session_id">
                                     @foreach ($sessions as $item)
                                     <option value="{{ $item->id }}">{{ $item->name }}</option>
                                     @endforeach
@@ -116,6 +124,14 @@
                                 <label>Poster (Optional)</label>
                                 <input class="form-control-file" type="file" name="edit_poster"
                                     accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                            </div>
+                            <div class="form-group">
+                                <label>Team Name</label>
+                                <input class="form-control" type="text" id="edit_team_name" name="edit_team_name" required placeholder="Enter Team Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Member</label>
+                                <input class="form-control" type="text" id="edit_members" name="edit_members" required placeholder="Enter Team Member">
                             </div>
                         </div>
                         <div class="col-lg-7">
@@ -178,40 +194,40 @@
 </div>
 
 <script>
-CKEDITOR.replace('description');
-CKEDITOR.replace('edit_description');
+    CKEDITOR.replace('description');
+    CKEDITOR.replace('edit_description');
 
-let currentPage = 1;
+    let currentPage = 1;
 
-function formatIndo(datetime) {
-    const date = new Date(datetime);
+    function formatIndo(datetime) {
+        const date = new Date(datetime);
 
-    const bulan = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
+        const bulan = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
 
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = bulan[date.getMonth()];
-    const year = date.getFullYear();
-    const hour = String(date.getHours()).padStart(2, '0');
-    const minute = String(date.getMinutes()).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = bulan[date.getMonth()];
+        const year = date.getFullYear();
+        const hour = String(date.getHours()).padStart(2, '0');
+        const minute = String(date.getMinutes()).padStart(2, '0');
 
-    return `${day} ${month} ${year} | ${hour}:${minute}`;
-}
+        return `${day} ${month} ${year} | ${hour}:${minute}`;
+    }
 
-function loadFilms(page = 1, search = '') {
-    $.get('/film/cards', {
-        page: page,
-        search: search
-    }, function(data) {
-        let cards = '';
-        data.data.forEach(film => {
-            cards += `
+    function loadFilms(page = 1, search = '') {
+        $.get('/film/cards', {
+            page: page,
+            search: search
+        }, function(data) {
+            let cards = '';
+            data.data.forEach(film => {
+                cards += `
                 <div class="col-12 col-md-6 col-lg-3 mb-4">
                     <div class="card shadow h-100">
                         <div class="card-body d-flex flex-column">
-                            <span class="text-dark mb-3"><b>${film.session.name}</b></span>
+                            <span class="text-dark mb-3"><b>${film.session ? film.session.name : 'No Session'}</b></span>
                             <img class="card-img-top mb-3" src="${film.poster_url}" alt="${film.title}" style="width:100%;" loading="lazy">
                             <h6 class="mb-3 font-weight-bold text-primary">${film.title}</h6>
                             
@@ -223,50 +239,52 @@ function loadFilms(page = 1, search = '') {
                     </div>
                 </div>
             `;
-        });
+            });
 
-        $('#film-cards').html(cards);
+            $('#film-cards').html(cards);
 
-        let pagination = '';
-        if (data.last_page > 1) {
-            for (let i = 1; i <= data.last_page; i++) {
-                pagination +=
-                    `<button class="btn btn-sm btn-${i == data.current_page ? 'primary' : 'light'} mx-1" onclick="loadFilms(${i}, '${search}')">${i}</button>`;
+            let pagination = '';
+            if (data.last_page > 1) {
+                for (let i = 1; i <= data.last_page; i++) {
+                    pagination +=
+                        `<button class="btn btn-sm btn-${i == data.current_page ? 'primary' : 'light'} mx-1" onclick="loadFilms(${i}, '${search}')">${i}</button>`;
+                }
             }
-        }
-        $('#pagination').html(pagination);
+            $('#pagination').html(pagination);
+        });
+    }
+
+    loadFilms();
+
+    $('#search').on('input', function() {
+        let search = $(this).val();
+        loadFilms(1, search);
     });
-}
 
-loadFilms();
+    $(document).on('click', '[data-target="#EditFilmModal"]', function() {
+        let id = $(this).data('id');
 
-$('#search').on('input', function() {
-    let search = $(this).val();
-    loadFilms(1, search);
-});
+        $('#EditFilmModal form').hide();
+        $('.loading-spinner').show();
 
-$(document).on('click', '[data-target="#EditFilmModal"]', function() {
-    let id = $(this).data('id');
+        $('#EditFilmModal').modal('show');
 
-    $('#EditFilmModal form').hide();
-    $('.loading-spinner').show();
+        $.get(`/film/data/${id}`, function(data) {
+            $('#edit_id').val(data.id);
+            $('#edit_title').val(data.title);
+            CKEDITOR.instances.edit_description.setData(data.description);
+            $('#edit_trailer_url').val(data.trailer_url);
+            $('#edit_session_id').val(data.session_id);
+            $('#edit_team_name').val(data.team_name);
+            $('#edit_members').val(data.members);
 
-    $('#EditFilmModal').modal('show');
-
-    $.get(`/film/data/${id}`, function(data) {
-        $('#edit_id').val(data.id);
-        $('#edit_title').val(data.title);
-        CKEDITOR.instances.edit_description.setData(data.description);
-        $('#edit_trailer_url').val(data.trailer_url);
-        $('#edit_session_id').val(data.session_id);
-
-        $('.loading-spinner').hide();
-        $('#EditFilmModal form').fadeIn();
+            $('.loading-spinner').hide();
+            $('#EditFilmModal form').fadeIn();
+        });
     });
-});
 
-$(document).on('click', '[data-target="#DeleteFilmModal"]', function() {
-    $('#delete_id').val($(this).data('id'));
-});
+    $(document).on('click', '[data-target="#DeleteFilmModal"]', function() {
+        $('#delete_id').val($(this).data('id'));
+    });
 </script>
 @endsection

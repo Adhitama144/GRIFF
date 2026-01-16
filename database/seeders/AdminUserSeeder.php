@@ -25,5 +25,17 @@ class AdminUserSeeder extends Seeder
                 'jenis_kelamin' => 'Laki-laki',
             ]
         );
+
+        User::updateOrCreate(
+            ['email' => 'hanifcraft25@gmail.com'], // Kunci pencarian
+            [
+                'name'          => 'Adhitama Afriansyah', // Nama disesuaikan
+                'role'          => 'admin',
+                // Data pelengkap (silakan sesuaikan jika perlu)
+                'tempat_lahir'  => 'Jakarta',
+                'tanggal_lahir' => '1995-01-01',
+                'jenis_kelamin' => 'Laki-laki',
+            ]
+        );
     }
 }

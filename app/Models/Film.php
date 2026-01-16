@@ -13,12 +13,30 @@ class Film extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'session_id',
         'title',
         'description',
+        'team_name',   // Kolom baru
+        'members',     // Kolom baru
         'poster_url',
         'trailer_url',
+        'id_file_cdn', // Ditambahkan agar sesuai dengan migrasi awal
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * Opsional: Aktifkan ini jika Anda ingin menyimpan 'members'
+     * sebagai Array/JSON, bukan sekadar teks biasa.
+     */
+    protected $casts = [
+        // 'members' => 'array', 
     ];
 
     protected static function boot()

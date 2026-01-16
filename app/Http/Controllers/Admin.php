@@ -322,9 +322,11 @@ class Admin extends Controller
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
+            'team_name' => 'required|string|max:255',
+            'members' => 'required|string|max:255',
             'poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
             'trailer_url' => 'required|string',
-            'session_id' => 'required|string|exists:sessions,id',
+            'session_id' => 'nullable|string|exists:sessions,id',
         ]);
 
         if ($validator->fails()) {
@@ -341,6 +343,8 @@ class Admin extends Controller
             $film = Film::create([
                 'title' => $request->title,
                 'description' => $request->description,
+                'team_name' => $request->team_name,
+                'members' => $request->members,
                 'trailer_url' => $request->trailer_url,
                 'session_id' => $request->session_id,
             ]);
@@ -388,9 +392,11 @@ class Admin extends Controller
                 'edit_id' => 'required|string',
                 'edit_title' => 'required|string|max:255',
                 'edit_description' => 'required|string',
+                'edit_team_name' => 'required|string|max:255',
+                'edit_members' => 'required|string|max:255',
                 'edit_poster' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
                 'edit_trailer_url' => 'required|string',
-                'edit_session_id' => 'required|string|exists:sessions,id',
+                'edit_session_id' => 'nullable|string|exists:sessions,id',
             ]);
         } else {
             $validator = Validator::make($request->all(), [
@@ -398,7 +404,7 @@ class Admin extends Controller
                 'edit_title' => 'required|string|max:255',
                 'edit_description' => 'required|string',
                 'edit_trailer_url' => 'required|string',
-                'edit_session_id' => 'required|string|exists:sessions,id',
+                'edit_session_id' => 'nullable|string|exists:sessions,id',
             ]);
         }
 
@@ -443,7 +449,7 @@ class Admin extends Controller
                 'title' => $request->edit_title,
                 'description' => $request->edit_description,
                 'trailer_url' => $request->edit_trailer_url,
-                'session_id' => $request->edit_session_id,
+                'session_id' => $request->edit_session_id ?? null,
             ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update film');
