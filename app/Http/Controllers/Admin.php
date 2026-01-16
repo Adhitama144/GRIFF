@@ -449,7 +449,7 @@ class Admin extends Controller
                 'title' => $request->edit_title,
                 'description' => $request->edit_description,
                 'trailer_url' => $request->edit_trailer_url,
-                'session_id' => $request->edit_session_id ?? null,
+                'session_id' => $request->edit_session_id,
             ]);
         } catch (\Throwable $th) {
             return back()->with('error', 'Failed to update film');

@@ -17,6 +17,8 @@ Route::fallback(function () {
 // landing page
 Route::get('/', [Landing::class, 'home'])->name('home');
 Route::get('/home', [Landing::class, 'home']);
+Route::get('/film-submission', [Landing::class, 'film_submission'])->name('film.submission');
+Route::post('/film-submission', [Landing::class, 'film_submission_post'])->name('film.submission.post');
 Route::get('/session-detail/{id}', [Landing::class, 'SessionDetail'])->name('session.detail');
 
 // check imagick extension
